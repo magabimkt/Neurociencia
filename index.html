@@ -7,7 +7,792 @@
     <title>Neuro Sem Neura | Pós em Neurociência</title>
     <link rel="icon" type="image/png" href="assets/icons/icon-64.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="styles.css">
+    <style>
+:root {
+  color-scheme: light;
+  --ink: #1f2933;
+  --muted: #667085;
+  --line: #d7dde2;
+  --paper: #fbfcfd;
+  --panel: #ffffff;
+  --teal: #25636f;
+  --teal-dark: #17434d;
+  --rose: #b24b60;
+  --amber: #b7791f;
+  --green: #327a5a;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.app-header {
+  min-height: 28vh;
+  padding: 36px clamp(18px, 5vw, 64px) 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+  background:
+    linear-gradient(135deg, rgba(37, 99, 111, .92), rgba(23, 67, 77, .92)),
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, .2), transparent 34%);
+  color: #fff;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: inherit;
+  opacity: .78;
+  text-transform: uppercase;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 7vw, 5.6rem);
+  line-height: .92;
+  letter-spacing: 0;
+}
+
+.header-subtitle {
+  max-width: 680px;
+  margin: 16px 0 0;
+  color: rgba(255, 255, 255, .88);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.45;
+}
+
+main {
+  width: min(1180px, calc(100% - 32px));
+  margin: -34px auto 64px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.install-button,
+.primary-link,
+.open-link,
+.segmented button {
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.install-button {
+  background: #fff;
+  color: var(--teal-dark);
+  padding: 10px 16px;
+  font-weight: 800;
+}
+
+.study-panel,
+.controls,
+.focus-row,
+.guide-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 18px 50px rgba(31, 41, 51, .08);
+}
+
+.study-panel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(100px, 1fr)) minmax(220px, 2fr);
+  gap: 16px;
+  padding: 18px;
+}
+
+.metric {
+  padding: 12px;
+  border-right: 1px solid var(--line);
+}
+
+.metric span {
+  display: block;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--teal);
+}
+
+.metric small,
+.progress-label,
+.material-card p,
+.controls span {
+  color: var(--muted);
+}
+
+.progress-wrap {
+  align-self: center;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: .9rem;
+}
+
+.progress-track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e8eef1;
+}
+
+#progressBar {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--teal));
+  transition: width .2s ease;
+}
+
+.controls {
+  margin-top: 18px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(180px, 280px) auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.search-box,
+.select-box {
+  display: grid;
+  gap: 6px;
+  font-weight: 800;
+  font-size: .82rem;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-height: 42px;
+  padding: 0 12px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.segmented {
+  min-height: 42px;
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.segmented button {
+  padding: 0 12px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.segmented button.active {
+  background: var(--teal);
+  color: #fff;
+}
+
+.focus-row {
+  margin-top: 18px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+.project-note {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: minmax(180px, .34fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 16px 18px;
+  border: 1px solid rgba(37, 99, 111, .22);
+  border-radius: 8px;
+  background: #f2f8f9;
+}
+
+.project-note strong {
+  color: var(--teal-dark);
+}
+
+.project-note span {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.focus-row h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+}
+
+.focus-row p:last-child {
+  margin: 0;
+  color: var(--muted);
+}
+
+.primary-link {
+  flex: 0 0 auto;
+  padding: 12px 16px;
+  background: var(--rose);
+  color: #fff;
+  font-weight: 900;
+}
+
+.module-strip {
+  margin: 22px 0 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.module-pill {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.module-pill.active {
+  border-color: rgba(37, 99, 111, .55);
+  background: #f2f8f9;
+}
+
+.module-pill strong {
+  display: block;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.module-pill span {
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.guide-panel {
+  margin: 0 0 18px;
+  padding: 20px;
+}
+
+.guide-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.guide-header h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+}
+
+.guide-header p:last-child {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.review-button {
+  flex: 0 0 auto;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 14px;
+  background: #fff;
+  color: var(--teal-dark);
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.review-button.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.module-progress {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
+  align-items: center;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.module-progress strong {
+  color: var(--teal);
+}
+
+.module-progress div {
+  grid-column: 1 / -1;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #e8eef1;
+}
+
+.module-progress i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--amber), var(--green));
+}
+
+.lesson-box {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid rgba(37, 99, 111, .18);
+  border-radius: 8px;
+  background: #f7fbfc;
+}
+
+.lesson-box p:last-child {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.58;
+}
+
+.study-steps {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.study-steps div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px;
+}
+
+.study-steps strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--rose);
+}
+
+.study-steps span {
+  color: var(--muted);
+  line-height: 1.35;
+  font-size: .9rem;
+}
+
+.learning-path {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(37, 99, 111, .22);
+  background: #f7fbfc;
+}
+
+.learning-title h3 {
+  margin: 0;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+}
+
+.lesson-list {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.lesson-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.lesson-card summary {
+  min-height: 58px;
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.lesson-card summary span {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--teal);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 900;
+}
+
+.lesson-card summary strong {
+  line-height: 1.25;
+}
+
+.lesson-card summary em {
+  font-style: normal;
+  color: var(--rose);
+  font-weight: 900;
+  font-size: .82rem;
+}
+
+.lesson-body {
+  padding: 0 16px 16px 66px;
+}
+
+.lesson-body p {
+  margin: 0 0 12px;
+  line-height: 1.58;
+}
+
+.lesson-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.lesson-columns h4 {
+  margin: 0 0 8px;
+}
+
+.lesson-columns ul,
+.lesson-columns ol {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.5;
+}
+
+.lesson-body small {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.visual-lessons {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid rgba(183, 121, 31, .28);
+  border-radius: 8px;
+  background: #fffaf1;
+}
+
+.visual-lessons article + article {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(183, 121, 31, .25);
+}
+
+.visual-lessons strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--amber);
+  font-size: 1.05rem;
+}
+
+.visual-lessons span {
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.visual-lessons p {
+  margin: 12px 0;
+  line-height: 1.55;
+}
+
+.visual-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.visual-columns h4 {
+  margin: 0 0 8px;
+}
+
+.visual-columns ul,
+.visual-columns ol {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.5;
+}
+
+.visual-flashcards {
+  margin-top: 14px;
+}
+
+.visual-flashcards h4 {
+  margin: 0 0 8px;
+}
+
+.guide-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.guide-columns h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.guide-columns ul,
+.guide-columns ol {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.guide-columns li + li {
+  margin-top: 8px;
+}
+
+.source-row {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+}
+
+.active-study {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(240px, .8fr);
+  gap: 14px;
+}
+
+.active-study h3,
+.exam-box h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.flashcard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.flashcard {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px;
+}
+
+.flashcard summary {
+  cursor: pointer;
+  color: var(--teal-dark);
+  font-weight: 900;
+}
+
+.flashcard p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.exam-box {
+  border: 1px solid rgba(178, 75, 96, .22);
+  border-radius: 8px;
+  background: #fff7f8;
+  padding: 14px;
+}
+
+.exam-box p {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.source-row strong {
+  font-size: .9rem;
+}
+
+.source-row div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.source-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid rgba(37, 99, 111, .24);
+  border-radius: 999px;
+  color: var(--teal-dark);
+  background: #f2f8f9;
+  text-decoration: none;
+  font-size: .84rem;
+  font-weight: 800;
+}
+
+.material-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+}
+
+.material-card.done {
+  border-color: rgba(50, 122, 90, .55);
+  background: #f7fbf8;
+}
+
+.material-card.visual-pdf {
+  border-color: rgba(183, 121, 31, .45);
+  background: #fffaf1;
+}
+
+.card-top,
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kind {
+  color: var(--amber);
+  font-weight: 900;
+  font-size: .78rem;
+}
+
+.icon-button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.icon-button.active {
+  color: var(--rose);
+  border-color: rgba(178, 75, 96, .45);
+}
+
+.material-card h3 {
+  margin: 14px 0 8px;
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.material-card p {
+  margin: 0 0 16px;
+  line-height: 1.4;
+}
+
+.card-actions {
+  margin-top: auto;
+}
+
+.open-link {
+  background: var(--teal);
+  color: #fff;
+  font-weight: 900;
+  padding: 9px 13px;
+}
+
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.done-toggle input {
+  width: 18px;
+  min-height: 18px;
+}
+
+@media (max-width: 820px) {
+  .app-header,
+  .focus-row {
+    display: block;
+  }
+
+  .install-button,
+  .primary-link {
+    margin-top: 16px;
+    display: inline-block;
+  }
+
+  .study-panel,
+  .controls,
+  .project-note,
+  .guide-columns,
+  .visual-columns,
+  .lesson-columns,
+  .study-steps,
+  .active-study {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-card summary {
+    grid-template-columns: 38px minmax(0, 1fr);
+  }
+
+  .lesson-card summary em {
+    grid-column: 2;
+  }
+
+  .lesson-body {
+    padding-left: 16px;
+  }
+
+  .metric {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .segmented {
+    overflow-x: auto;
+  }
+
+  .segmented button {
+    flex: 1 0 auto;
+  }
+}
+
+    </style>
   </head>
   <body>
     <header class="app-header">
@@ -106,11 +891,1906 @@
       </article>
     </template>
 
-    <script src="materials.js"></script>
-    <script src="enriched-content.js"></script>
-    <script src="material-insights.js"></script>
-    <script src="visual-lessons.js"></script>
-    <script src="learning-paths.js"></script>
-    <script src="app.js"></script>
+    <script>
+/* materials.js */
+window.NEURO_MATERIALS = {
+  "generatedAt": "2026-06-29T12:49:44",
+  "total": 63,
+  "modules": [
+    {
+      "name": "Autorregulação",
+      "count": 22,
+      "id": "autorregulacao"
+    },
+    {
+      "name": "Emoções, sensações, percepção Como sentimos o mundo",
+      "count": 7,
+      "id": "emocoes-sensacoes-percepcao-como-sentimos-o-mundo"
+    },
+    {
+      "name": "Estrutura do Funcionamento do Sistema Nervoso Central",
+      "count": 1,
+      "id": "estrutura-do-funcionamento-do-sistema-nervoso-central"
+    },
+    {
+      "name": "Fundamentos da Neurociência e do Comportamento Humano",
+      "count": 1,
+      "id": "fundamentos-da-neurociencia-e-do-comportamento-humano"
+    },
+    {
+      "name": "Inteligência e Criatividade no desempenho de Novas Habilidades",
+      "count": 2,
+      "id": "inteligencia-e-criatividade-no-desempenho-de-novas-hab"
+    },
+    {
+      "name": "Material Geral",
+      "count": 1,
+      "id": "material-geral"
+    },
+    {
+      "name": "Motivação e Alta Performance - talento para tomada de decisão e resolução de problemas",
+      "count": 1,
+      "id": "motivacao-e-alta-performance-talento-para-tomada-de-de"
+    },
+    {
+      "name": "Neurobusiness - Inovação em Administração. Marketing w Economia Comportamental",
+      "count": 2,
+      "id": "neurobusiness-inovacao-em-administracao-marketing-w-ec"
+    },
+    {
+      "name": "Neurociência da Educação - Atenção, Plasticidade, Aprendizagem e Memória",
+      "count": 6,
+      "id": "neurociencia-da-educacao-atencao-plasticidade-aprendiz"
+    },
+    {
+      "name": "Neuroquímica Comportamental - Hormonios, Neurotransmissores, toxinas e drogas",
+      "count": 1,
+      "id": "neuroquimica-comportamental-hormonios-neurotransmissor"
+    },
+    {
+      "name": "Neuroquímica do Comportamento",
+      "count": 1,
+      "id": "neuroquimica-do-comportamento"
+    },
+    {
+      "name": "Os Estados de Consciência e o Comportamento Humano",
+      "count": 6,
+      "id": "os-estados-de-consciencia-e-o-comportamento-humano"
+    },
+    {
+      "name": "Pensamento, Desenvolvimento da Linguagem e Comunicação Eficiente",
+      "count": 3,
+      "id": "pensamento-desenvolvimento-da-linguagem-e-comunicacao"
+    },
+    {
+      "name": "PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO",
+      "count": 5,
+      "id": "personalidade-empatia-e-os-aspectos-biopsicossociais-d"
+    },
+    {
+      "name": "Resiliência, Inteligência Emocional e Influência - Aspectos da Psicologia Positiva",
+      "count": 4,
+      "id": "resiliencia-inteligencia-emocional-e-influencia-aspect"
+    }
+  ],
+  "items": [
+    {
+      "id": "autorregulacao-54f0f0dc-f0ab-47fa-afe9-7207993d1793",
+      "module": "Autorregulação",
+      "title": "54f0f0dc-f0ab-47fa-afe9-7207993d1793",
+      "kind": "PDF",
+      "size": 451965,
+      "path": "files/autorregulacao/54f0f0dc-f0ab-47fa-afe9-7207993d1793.pdf",
+      "source": "Neurociência/Autorregulação/Dicas de Leitura/54f0f0dc-f0ab-47fa-afe9-7207993d1793.pdf"
+    },
+    {
+      "id": "autorregulacao-97160f02-7d58-48f2-a134-95dcc792d5a6",
+      "module": "Autorregulação",
+      "title": "97160f02-7d58-48f2-a134-95dcc792d5a6",
+      "kind": "PDF",
+      "size": 2142280,
+      "path": "files/autorregulacao/97160f02-7d58-48f2-a134-95dcc792d5a6.pdf",
+      "source": "Neurociência/Autorregulação/Dicas de Leitura/97160f02-7d58-48f2-a134-95dcc792d5a6.pdf"
+    },
+    {
+      "id": "autorregulacao-abordagem-terapeutica-da-medicina",
+      "module": "Autorregulação",
+      "title": "ABORDAGEM TERAPÊUTICA DA MEDICINA",
+      "kind": "PDF",
+      "size": 1198917,
+      "path": "files/autorregulacao/abordagem-terapeutica-da-medicina.pdf",
+      "source": "Neurociência/Autorregulação/Dicas de Leitura/ABORDAGEM TERAPÊUTICA DA MEDICINA.pdf"
+    },
+    {
+      "id": "autorregulacao-beneficios-da-medicina-integrativa-e-os-desafios-para",
+      "module": "Autorregulação",
+      "title": "Benefícios da medicina integrativa e os desafios para sua implementação no Brasil",
+      "kind": "PDF",
+      "size": 329714,
+      "path": "files/autorregulacao/beneficios-da-medicina-integrativa-e-os-desafios-para.pdf",
+      "source": "Neurociência/Autorregulação/Dicas de Leitura/Benefícios da medicina integrativa e os desafios para sua implementação no Brasil.pdf"
+    },
+    {
+      "module": "Autorregulação",
+      "kind": "PDF",
+      "id": "autorregulacao-ciencia-do-cerebro-parte-1",
+      "title": "Ci?ncia do C?rebro - Parte 1",
+      "size": 50199142,
+      "path": "files/autorregulacao/ciencia-do-cerebro-parte-1.pdf",
+      "source": "Neurociência/Autorregulação/Dicas de Leitura/d610129d-02ad-449f-86bd-de22d782b81c.pdf (p?ginas 1-36)"
+    },
+    {
+      "module": "Autorregulação",
+      "kind": "PDF",
+      "id": "autorregulacao-ciencia-do-cerebro-parte-2",
+      "title": "Ci?ncia do C?rebro - Parte 2",
+      "size": 77415855,
+      "path": "files/autorregulacao/ciencia-do-cerebro-parte-2.pdf",
+      "source": "Neurociência/Autorregulação/Dicas de Leitura/d610129d-02ad-449f-86bd-de22d782b81c.pdf (p?ginas 37-72)"
+    },
+    {
+      "id": "autorregulacao-default-mode-network",
+      "module": "Autorregulação",
+      "title": "Default Mode Network",
+      "kind": "PDF",
+      "size": 10590082,
+      "path": "files/autorregulacao/default-mode-network.pdf",
+      "source": "Neurociência/Autorregulação/Default Mode Network.pdf"
+    },
+    {
+      "id": "autorregulacao-estudo-de-caso",
+      "module": "Autorregulação",
+      "title": "Estudo de Caso",
+      "kind": "PDF",
+      "size": 275658,
+      "path": "files/autorregulacao/estudo-de-caso.pdf",
+      "source": "Neurociência/Autorregulação/Estudo de Caso.pdf"
+    },
+    {
+      "id": "autorregulacao-mindfulness-e-meditacao-para-alivio-do-estresse-revisa",
+      "module": "Autorregulação",
+      "title": "MINDFULNESS E MEDITACAO PARA ALÍVIO DO ESTRESSE - REVISAO INTEGRATIVA",
+      "kind": "PDF",
+      "size": 554132,
+      "path": "files/autorregulacao/mindfulness-e-meditacao-para-alivio-do-estresse-revisa.pdf",
+      "source": "Neurociência/Autorregulação/Dicas de Leitura/MINDFULNESS E MEDITACAO PARA ALÍVIO DO ESTRESSE - REVISAO INTEGRATIVA.pdf"
+    },
+    {
+      "id": "autorregulacao-material-da-disciplina",
+      "module": "Autorregulação",
+      "title": "Material da Disciplina",
+      "kind": "PDF",
+      "size": 21184332,
+      "path": "files/autorregulacao/material-da-disciplina.pdf",
+      "source": "Neurociência/Autorregulação/Material da Disciplina.pdf"
+    },
+    {
+      "id": "autorregulacao-medicina-integrativa-2",
+      "module": "Autorregulação",
+      "title": "Medicina Integrativa",
+      "kind": "PDF",
+      "size": 4071269,
+      "path": "files/autorregulacao/medicina-integrativa-2.pdf",
+      "source": "Neurociência/Autorregulação/Medicina Integrativa.pdf"
+    },
+    {
+      "id": "autorregulacao-medicina-integrativa",
+      "module": "Autorregulação",
+      "title": "Medicina Integrativa",
+      "kind": "PDF",
+      "size": 173447,
+      "path": "files/autorregulacao/medicina-integrativa.pdf",
+      "source": "Neurociência/Autorregulação/Dicas de Leitura/Medicina Integrativa.pdf"
+    },
+    {
+      "id": "autorregulacao-metacognicao",
+      "module": "Autorregulação",
+      "title": "Metacognição",
+      "kind": "PDF",
+      "size": 911895,
+      "path": "files/autorregulacao/metacognicao.pdf",
+      "source": "Neurociência/Autorregulação/Metacognição.pdf"
+    },
+    {
+      "id": "autorregulacao-neurociencia-do-sono",
+      "module": "Autorregulação",
+      "title": "Neurociência do Sono",
+      "kind": "PDF",
+      "size": 105708,
+      "path": "files/autorregulacao/neurociencia-do-sono.pdf",
+      "source": "Neurociência/Autorregulação/Neurociência do Sono.pdf"
+    },
+    {
+      "id": "autorregulacao-neurociencias",
+      "module": "Autorregulação",
+      "title": "Neurociências",
+      "kind": "PDF",
+      "size": 3832835,
+      "path": "files/autorregulacao/neurociencias.pdf",
+      "source": "Neurociência/Autorregulação/Dicas de Leitura/Neurociências.pdf"
+    },
+    {
+      "id": "autorregulacao-neurofeedback",
+      "module": "Autorregulação",
+      "title": "Neurofeedback",
+      "kind": "PDF",
+      "size": 1587137,
+      "path": "files/autorregulacao/neurofeedback.pdf",
+      "source": "Neurociência/Autorregulação/Neurofeedback.pdf"
+    },
+    {
+      "id": "autorregulacao-praticas-integrativas-e-complementares-em-saude-no-enf",
+      "module": "Autorregulação",
+      "title": "Práticas Integrativas e Complementares em Saúde no Enfrentamento do período da pandemia da COVID-19 por trabalhadores remoto",
+      "kind": "PDF",
+      "size": 1807198,
+      "path": "files/autorregulacao/praticas-integrativas-e-complementares-em-saude-no-enf.pdf",
+      "source": "Neurociência/Autorregulação/Dicas de Leitura/Práticas Integrativas e Complementares em Saúde no Enfrentamento do período da pandemia da COVID-19 por trabalhadores remoto.pdf"
+    },
+    {
+      "id": "autorregulacao-praticas-de-yoga",
+      "module": "Autorregulação",
+      "title": "Práticas de Yoga",
+      "kind": "PDF",
+      "size": 4643811,
+      "path": "files/autorregulacao/praticas-de-yoga.pdf",
+      "source": "Neurociência/Autorregulação/Práticas de Yoga.pdf"
+    },
+    {
+      "id": "autorregulacao-questionario-de-autoavaliacao-do-sono",
+      "module": "Autorregulação",
+      "title": "Questionário de Autoavaliação do Sono",
+      "kind": "PDF",
+      "size": 135398,
+      "path": "files/autorregulacao/questionario-de-autoavaliacao-do-sono.pdf",
+      "source": "Neurociência/Autorregulação/Questionário de Autoavaliação do Sono.pdf"
+    },
+    {
+      "id": "autorregulacao-ae4d4984-f8dd-4623-918d-eda6d9c9d3e1",
+      "module": "Autorregulação",
+      "title": "ae4d4984-f8dd-4623-918d-eda6d9c9d3e1",
+      "kind": "PDF",
+      "size": 1098939,
+      "path": "files/autorregulacao/ae4d4984-f8dd-4623-918d-eda6d9c9d3e1.pdf",
+      "source": "Neurociência/Autorregulação/Dicas de Leitura/ae4d4984-f8dd-4623-918d-eda6d9c9d3e1.pdf"
+    },
+    {
+      "id": "autorregulacao-ae4d4984-f8dd-4623-918d-eda6d9c9d3e1-1",
+      "module": "Autorregulação",
+      "title": "ae4d4984-f8dd-4623-918d-eda6d9c9d3e1 (1)",
+      "kind": "PDF",
+      "size": 1098939,
+      "path": "files/autorregulacao/ae4d4984-f8dd-4623-918d-eda6d9c9d3e1-1.pdf",
+      "source": "Neurociência/Autorregulação/Dicas de Leitura/ae4d4984-f8dd-4623-918d-eda6d9c9d3e1 (1).pdf"
+    },
+    {
+      "id": "autorregulacao-d6a3ac0f-1333-41f7-a337-a669df2d2dac",
+      "module": "Autorregulação",
+      "title": "d6a3ac0f-1333-41f7-a337-a669df2d2dac",
+      "kind": "PDF",
+      "size": 203476,
+      "path": "files/autorregulacao/d6a3ac0f-1333-41f7-a337-a669df2d2dac.pdf",
+      "source": "Neurociência/Autorregulação/Dicas de Leitura/d6a3ac0f-1333-41f7-a337-a669df2d2dac.pdf"
+    },
+    {
+      "id": "emocoes-sensacoes-percepcao-como-sentimos-o-mundo-artigo-1",
+      "module": "Emoções, sensações, percepção Como sentimos o mundo",
+      "title": "Artigo 1",
+      "kind": "PDF",
+      "size": 4239906,
+      "path": "files/emocoes-sensacoes-percepcao-como-sentimos-o-mundo/artigo-1.pdf",
+      "source": "Neurociência/Emoções, sensações, percepção Como sentimos o mundo/Artigo 1.pdf"
+    },
+    {
+      "id": "emocoes-sensacoes-percepcao-como-sentimos-o-mundo-artigo-2",
+      "module": "Emoções, sensações, percepção Como sentimos o mundo",
+      "title": "Artigo 2",
+      "kind": "PDF",
+      "size": 1401476,
+      "path": "files/emocoes-sensacoes-percepcao-como-sentimos-o-mundo/artigo-2.pdf",
+      "source": "Neurociência/Emoções, sensações, percepção Como sentimos o mundo/Artigo 2.pdf"
+    },
+    {
+      "id": "emocoes-sensacoes-percepcao-como-sentimos-o-mundo-artigo-3",
+      "module": "Emoções, sensações, percepção Como sentimos o mundo",
+      "title": "Artigo 3",
+      "kind": "PDF",
+      "size": 478518,
+      "path": "files/emocoes-sensacoes-percepcao-como-sentimos-o-mundo/artigo-3.pdf",
+      "source": "Neurociência/Emoções, sensações, percepção Como sentimos o mundo/Artigo 3.pdf"
+    },
+    {
+      "id": "emocoes-sensacoes-percepcao-como-sentimos-o-mundo-artigo-4",
+      "module": "Emoções, sensações, percepção Como sentimos o mundo",
+      "title": "Artigo 4",
+      "kind": "PDF",
+      "size": 879483,
+      "path": "files/emocoes-sensacoes-percepcao-como-sentimos-o-mundo/artigo-4.pdf",
+      "source": "Neurociência/Emoções, sensações, percepção Como sentimos o mundo/Artigo 4.pdf"
+    },
+    {
+      "id": "emocoes-sensacoes-percepcao-como-sentimos-o-mundo-artigo-5",
+      "module": "Emoções, sensações, percepção Como sentimos o mundo",
+      "title": "Artigo 5",
+      "kind": "PDF",
+      "size": 1326908,
+      "path": "files/emocoes-sensacoes-percepcao-como-sentimos-o-mundo/artigo-5.pdf",
+      "source": "Neurociência/Emoções, sensações, percepção Como sentimos o mundo/Artigo 5.pdf"
+    },
+    {
+      "id": "emocoes-sensacoes-percepcao-como-sentimos-o-mundo-livro",
+      "module": "Emoções, sensações, percepção Como sentimos o mundo",
+      "title": "Livro",
+      "kind": "PDF",
+      "size": 21773602,
+      "path": "files/emocoes-sensacoes-percepcao-como-sentimos-o-mundo/livro.pdf",
+      "source": "Neurociência/Emoções, sensações, percepção Como sentimos o mundo/Livro.pdf"
+    },
+    {
+      "id": "emocoes-sensacoes-percepcao-como-sentimos-o-mundo-f6f756d8-88b6-4fe6-8aaf-84f0285e7e57",
+      "module": "Emoções, sensações, percepção Como sentimos o mundo",
+      "title": "f6f756d8-88b6-4fe6-8aaf-84f0285e7e57",
+      "kind": "PDF",
+      "size": 6679528,
+      "path": "files/emocoes-sensacoes-percepcao-como-sentimos-o-mundo/f6f756d8-88b6-4fe6-8aaf-84f0285e7e57.pdf",
+      "source": "Neurociência/Emoções, sensações, percepção Como sentimos o mundo/f6f756d8-88b6-4fe6-8aaf-84f0285e7e57.pdf"
+    },
+    {
+      "id": "estrutura-do-funcionamento-do-sistema-nervoso-central-05b3c600-3a16-45bc-9ac1-5d4d02da9520",
+      "module": "Estrutura do Funcionamento do Sistema Nervoso Central",
+      "title": "05b3c600-3a16-45bc-9ac1-5d4d02da9520",
+      "kind": "PDF",
+      "size": 9049524,
+      "path": "files/estrutura-do-funcionamento-do-sistema-nervoso-central/05b3c600-3a16-45bc-9ac1-5d4d02da9520.pdf",
+      "source": "Neurociência/Estrutura do Funcionamento do Sistema Nervoso Central/05b3c600-3a16-45bc-9ac1-5d4d02da9520.pdf"
+    },
+    {
+      "id": "fundamentos-da-neurociencia-e-do-comportamento-humano-fundamentos-da-neurociencia-e-do-comportamento-humano",
+      "module": "Fundamentos da Neurociência e do Comportamento Humano",
+      "title": "Fundamentos da Neurociência e do comportamento humano",
+      "kind": "PDF",
+      "size": 19165809,
+      "path": "files/fundamentos-da-neurociencia-e-do-comportamento-humano/fundamentos-da-neurociencia-e-do-comportamento-humano.pdf",
+      "source": "Neurociência/Fundamentos da Neurociência e do Comportamento Humano/Fundamentos da Neurociência e do comportamento humano.pdf"
+    },
+    {
+      "id": "inteligencia-e-criatividade-no-desempenho-de-novas-hab-6d23d0c4-1827-4745-acbd-7ad0d5b85eed",
+      "module": "Inteligência e Criatividade no desempenho de Novas Habilidades",
+      "title": "6d23d0c4-1827-4745-acbd-7ad0d5b85eed",
+      "kind": "PDF",
+      "size": 1683402,
+      "path": "files/inteligencia-e-criatividade-no-desempenho-de-novas-hab/6d23d0c4-1827-4745-acbd-7ad0d5b85eed.pdf",
+      "source": "Neurociência/Inteligência e Criatividade no desempenho de Novas Habilidades/6d23d0c4-1827-4745-acbd-7ad0d5b85eed.pdf"
+    },
+    {
+      "id": "inteligencia-e-criatividade-no-desempenho-de-novas-hab-ad7be056-6ae4-40af-b110-933c3db154a2",
+      "module": "Inteligência e Criatividade no desempenho de Novas Habilidades",
+      "title": "ad7be056-6ae4-40af-b110-933c3db154a2",
+      "kind": "PDF",
+      "size": 1802057,
+      "path": "files/inteligencia-e-criatividade-no-desempenho-de-novas-hab/ad7be056-6ae4-40af-b110-933c3db154a2.pdf",
+      "source": "Neurociência/Inteligência e Criatividade no desempenho de Novas Habilidades/ad7be056-6ae4-40af-b110-933c3db154a2.pdf"
+    },
+    {
+      "id": "material-geral-neuroanatomia",
+      "module": "Material Geral",
+      "title": "Neuroanatomia",
+      "kind": "DOCX",
+      "size": 10970,
+      "path": "files/material-geral/neuroanatomia.docx",
+      "source": "Neurociência/Neuroanatomia.docx"
+    },
+    {
+      "id": "motivacao-e-alta-performance-talento-para-tomada-de-de-apresentacao-1",
+      "module": "Motivação e Alta Performance - talento para tomada de decisão e resolução de problemas",
+      "title": "Apresentação 1",
+      "kind": "PDF",
+      "size": 27984588,
+      "path": "files/motivacao-e-alta-performance-talento-para-tomada-de-de/apresentacao-1.pdf",
+      "source": "Neurociência/Motivação e Alta Performance - talento para tomada de decisão e resolução de problemas/Apresentação 1.pdf"
+    },
+    {
+      "id": "neurobusiness-inovacao-em-administracao-marketing-w-ec-estudo-de-caso",
+      "module": "Neurobusiness - Inovação em Administração. Marketing w Economia Comportamental",
+      "title": "Estudo de Caso",
+      "kind": "PDF",
+      "size": 292933,
+      "path": "files/neurobusiness-inovacao-em-administracao-marketing-w-ec/estudo-de-caso.pdf",
+      "source": "Neurociência/Neurobusiness - Inovação em Administração. Marketing w Economia Comportamental/Estudo de Caso.pdf"
+    },
+    {
+      "id": "neurobusiness-inovacao-em-administracao-marketing-w-ec-neurobusiness-inovacao-em-administracao-marketing-w-ec",
+      "module": "Neurobusiness - Inovação em Administração. Marketing w Economia Comportamental",
+      "title": "Neurobusiness - Inovação em Administração. Marketing w Economia Comportamental",
+      "kind": "PDF",
+      "size": 10125257,
+      "path": "files/neurobusiness-inovacao-em-administracao-marketing-w-ec/neurobusiness-inovacao-em-administracao-marketing-w-ec.pdf",
+      "source": "Neurociência/Neurobusiness - Inovação em Administração. Marketing w Economia Comportamental/Neurobusiness - Inovação em Administração. Marketing w Economia Comportamental.pdf"
+    },
+    {
+      "id": "neurociencia-da-educacao-atencao-plasticidade-aprendiz-2cf89bfb-6fd7-4fa8-b241-08a767ff785d",
+      "module": "Neurociência da Educação - Atenção, Plasticidade, Aprendizagem e Memória",
+      "title": "2cf89bfb-6fd7-4fa8-b241-08a767ff785d",
+      "kind": "PDF",
+      "size": 4420344,
+      "path": "files/neurociencia-da-educacao-atencao-plasticidade-aprendiz/2cf89bfb-6fd7-4fa8-b241-08a767ff785d.pdf",
+      "source": "Neurociência/Neurociência da Educação - Atenção, Plasticidade, Aprendizagem e Memória/2cf89bfb-6fd7-4fa8-b241-08a767ff785d.pdf"
+    },
+    {
+      "id": "neurociencia-da-educacao-atencao-plasticidade-aprendiz-apresentacao-1",
+      "module": "Neurociência da Educação - Atenção, Plasticidade, Aprendizagem e Memória",
+      "title": "Apresentação 1",
+      "kind": "PDF",
+      "size": 15483077,
+      "path": "files/neurociencia-da-educacao-atencao-plasticidade-aprendiz/apresentacao-1.pdf",
+      "source": "Neurociência/Neurociência da Educação - Atenção, Plasticidade, Aprendizagem e Memória/Apresentação 1.pdf"
+    },
+    {
+      "id": "neurociencia-da-educacao-atencao-plasticidade-aprendiz-apresentacao-2",
+      "module": "Neurociência da Educação - Atenção, Plasticidade, Aprendizagem e Memória",
+      "title": "Apresentação 2",
+      "kind": "PDF",
+      "size": 19411120,
+      "path": "files/neurociencia-da-educacao-atencao-plasticidade-aprendiz/apresentacao-2.pdf",
+      "source": "Neurociência/Neurociência da Educação - Atenção, Plasticidade, Aprendizagem e Memória/Apresentação 2.pdf"
+    },
+    {
+      "id": "neurociencia-da-educacao-atencao-plasticidade-aprendiz-apresentacao-3",
+      "module": "Neurociência da Educação - Atenção, Plasticidade, Aprendizagem e Memória",
+      "title": "Apresentação 3",
+      "kind": "PDF",
+      "size": 4420344,
+      "path": "files/neurociencia-da-educacao-atencao-plasticidade-aprendiz/apresentacao-3.pdf",
+      "source": "Neurociência/Neurociência da Educação - Atenção, Plasticidade, Aprendizagem e Memória/Apresentação 3.pdf"
+    },
+    {
+      "id": "neurociencia-da-educacao-atencao-plasticidade-aprendiz-b73a4916-2f10-4b84-a3f5-d8ba08b02c42",
+      "module": "Neurociência da Educação - Atenção, Plasticidade, Aprendizagem e Memória",
+      "title": "b73a4916-2f10-4b84-a3f5-d8ba08b02c42",
+      "kind": "PDF",
+      "size": 15483077,
+      "path": "files/neurociencia-da-educacao-atencao-plasticidade-aprendiz/b73a4916-2f10-4b84-a3f5-d8ba08b02c42.pdf",
+      "source": "Neurociência/Neurociência da Educação - Atenção, Plasticidade, Aprendizagem e Memória/b73a4916-2f10-4b84-a3f5-d8ba08b02c42.pdf"
+    },
+    {
+      "id": "neurociencia-da-educacao-atencao-plasticidade-aprendiz-e722ae9f-b889-4735-8f3b-36e8e226853e",
+      "module": "Neurociência da Educação - Atenção, Plasticidade, Aprendizagem e Memória",
+      "title": "e722ae9f-b889-4735-8f3b-36e8e226853e",
+      "kind": "PDF",
+      "size": 19411120,
+      "path": "files/neurociencia-da-educacao-atencao-plasticidade-aprendiz/e722ae9f-b889-4735-8f3b-36e8e226853e.pdf",
+      "source": "Neurociência/Neurociência da Educação - Atenção, Plasticidade, Aprendizagem e Memória/e722ae9f-b889-4735-8f3b-36e8e226853e.pdf"
+    },
+    {
+      "id": "neuroquimica-comportamental-hormonios-neurotransmissor-neuroquimica-comportamental-hormonios-neurotranmissore",
+      "module": "Neuroquímica Comportamental - Hormonios, Neurotransmissores, toxinas e drogas",
+      "title": "Neuroquimica comportamental - hormonios, neurotranmissores, toxinas e drogas",
+      "kind": "PDF",
+      "size": 7535544,
+      "path": "files/neuroquimica-comportamental-hormonios-neurotransmissor/neuroquimica-comportamental-hormonios-neurotranmissore.pdf",
+      "source": "Neurociência/Neuroquímica Comportamental - Hormonios, Neurotransmissores, toxinas e drogas/Neuroquimica comportamental - hormonios, neurotranmissores, toxinas e drogas.pdf"
+    },
+    {
+      "id": "neuroquimica-do-comportamento-neuroquimica-do-comportamento",
+      "module": "Neuroquímica do Comportamento",
+      "title": "Neuroquímica do Comportamento",
+      "kind": "PDF",
+      "size": 7535544,
+      "path": "files/neuroquimica-do-comportamento/neuroquimica-do-comportamento.pdf",
+      "source": "Neurociência/Neuroquímica do Comportamento/Neuroquímica do Comportamento.pdf"
+    },
+    {
+      "id": "os-estados-de-consciencia-e-o-comportamento-humano-0b3bcd1c-eb8a-41fa-b4ea-91f1c0872099",
+      "module": "Os Estados de Consciência e o Comportamento Humano",
+      "title": "0b3bcd1c-eb8a-41fa-b4ea-91f1c0872099",
+      "kind": "PDF",
+      "size": 3030773,
+      "path": "files/os-estados-de-consciencia-e-o-comportamento-humano/0b3bcd1c-eb8a-41fa-b4ea-91f1c0872099.pdf",
+      "source": "Neurociência/Os Estados de Consciência e o Comportamento Humano/0b3bcd1c-eb8a-41fa-b4ea-91f1c0872099.pdf"
+    },
+    {
+      "id": "os-estados-de-consciencia-e-o-comportamento-humano-19f1c712-b1fd-47b5-8597-c3d70e821736",
+      "module": "Os Estados de Consciência e o Comportamento Humano",
+      "title": "19f1c712-b1fd-47b5-8597-c3d70e821736",
+      "kind": "PDF",
+      "size": 810789,
+      "path": "files/os-estados-de-consciencia-e-o-comportamento-humano/19f1c712-b1fd-47b5-8597-c3d70e821736.pdf",
+      "source": "Neurociência/Os Estados de Consciência e o Comportamento Humano/19f1c712-b1fd-47b5-8597-c3d70e821736.pdf"
+    },
+    {
+      "id": "os-estados-de-consciencia-e-o-comportamento-humano-24cc30ad-521a-40e6-8f67-11c6c201457a",
+      "module": "Os Estados de Consciência e o Comportamento Humano",
+      "title": "24cc30ad-521a-40e6-8f67-11c6c201457a",
+      "kind": "PDF",
+      "size": 2239112,
+      "path": "files/os-estados-de-consciencia-e-o-comportamento-humano/24cc30ad-521a-40e6-8f67-11c6c201457a.pdf",
+      "source": "Neurociência/Os Estados de Consciência e o Comportamento Humano/24cc30ad-521a-40e6-8f67-11c6c201457a.pdf"
+    },
+    {
+      "id": "os-estados-de-consciencia-e-o-comportamento-humano-28304f1e-04a2-41fa-a039-d2911631ce1a",
+      "module": "Os Estados de Consciência e o Comportamento Humano",
+      "title": "28304f1e-04a2-41fa-a039-d2911631ce1a",
+      "kind": "PDF",
+      "size": 150066,
+      "path": "files/os-estados-de-consciencia-e-o-comportamento-humano/28304f1e-04a2-41fa-a039-d2911631ce1a.pdf",
+      "source": "Neurociência/Os Estados de Consciência e o Comportamento Humano/28304f1e-04a2-41fa-a039-d2911631ce1a.pdf"
+    },
+    {
+      "id": "os-estados-de-consciencia-e-o-comportamento-humano-5839429a-5d73-4c3d-af14-441d0a668114",
+      "module": "Os Estados de Consciência e o Comportamento Humano",
+      "title": "5839429a-5d73-4c3d-af14-441d0a668114",
+      "kind": "PDF",
+      "size": 1811665,
+      "path": "files/os-estados-de-consciencia-e-o-comportamento-humano/5839429a-5d73-4c3d-af14-441d0a668114.pdf",
+      "source": "Neurociência/Os Estados de Consciência e o Comportamento Humano/5839429a-5d73-4c3d-af14-441d0a668114.pdf"
+    },
+    {
+      "id": "os-estados-de-consciencia-e-o-comportamento-humano-baf1ba94-8fe9-4003-b4c8-aa78aa9b30ec",
+      "module": "Os Estados de Consciência e o Comportamento Humano",
+      "title": "baf1ba94-8fe9-4003-b4c8-aa78aa9b30ec",
+      "kind": "PDF",
+      "size": 2300314,
+      "path": "files/os-estados-de-consciencia-e-o-comportamento-humano/baf1ba94-8fe9-4003-b4c8-aa78aa9b30ec.pdf",
+      "source": "Neurociência/Os Estados de Consciência e o Comportamento Humano/baf1ba94-8fe9-4003-b4c8-aa78aa9b30ec.pdf"
+    },
+    {
+      "id": "personalidade-empatia-e-os-aspectos-biopsicossociais-d-estudo-de-caso",
+      "module": "PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO",
+      "title": "ESTUDO DE CASO",
+      "kind": "PDF",
+      "size": 148983,
+      "path": "files/personalidade-empatia-e-os-aspectos-biopsicossociais-d/estudo-de-caso.pdf",
+      "source": "Neurociência/PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO/ESTUDO DE CASO.pdf"
+    },
+    {
+      "id": "personalidade-empatia-e-os-aspectos-biopsicossociais-d-personalidade-empatia-e-os-aspectos-biopsicossociais-d-2",
+      "module": "PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO",
+      "title": "PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO",
+      "kind": "PDF",
+      "size": 602844,
+      "path": "files/personalidade-empatia-e-os-aspectos-biopsicossociais-d/personalidade-empatia-e-os-aspectos-biopsicossociais-d-2.pdf",
+      "source": "Neurociência/PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO/PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO.pdf"
+    },
+    {
+      "id": "personalidade-empatia-e-os-aspectos-biopsicossociais-d-personalidade-empatia-e-os-aspectos-biopsicossociais-d-3",
+      "module": "PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO",
+      "title": "PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO II",
+      "kind": "PDF",
+      "size": 1058255,
+      "path": "files/personalidade-empatia-e-os-aspectos-biopsicossociais-d/personalidade-empatia-e-os-aspectos-biopsicossociais-d-3.pdf",
+      "source": "Neurociência/PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO/PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO II.pdf"
+    },
+    {
+      "id": "personalidade-empatia-e-os-aspectos-biopsicossociais-d-personalidade-empatia-e-os-aspectos-biopsicossociais-d-4",
+      "module": "PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO",
+      "title": "PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO III",
+      "kind": "PDF",
+      "size": 602845,
+      "path": "files/personalidade-empatia-e-os-aspectos-biopsicossociais-d/personalidade-empatia-e-os-aspectos-biopsicossociais-d-4.pdf",
+      "source": "Neurociência/PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO/PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO III.pdf"
+    },
+    {
+      "id": "personalidade-empatia-e-os-aspectos-biopsicossociais-d-personalidade-empatia-e-os-aspectos-biopsicossociais-d",
+      "module": "PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO",
+      "title": "PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO IV",
+      "kind": "PDF",
+      "size": 450376,
+      "path": "files/personalidade-empatia-e-os-aspectos-biopsicossociais-d/personalidade-empatia-e-os-aspectos-biopsicossociais-d.pdf",
+      "source": "Neurociência/PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO/PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO IV.pdf"
+    },
+    {
+      "id": "pensamento-desenvolvimento-da-linguagem-e-comunicacao-10c2d159-c66a-4b1d-82ff-de8dedcdebbe",
+      "module": "Pensamento, Desenvolvimento da Linguagem e Comunicação Eficiente",
+      "title": "10c2d159-c66a-4b1d-82ff-de8dedcdebbe",
+      "kind": "PDF",
+      "size": 607819,
+      "path": "files/pensamento-desenvolvimento-da-linguagem-e-comunicacao/10c2d159-c66a-4b1d-82ff-de8dedcdebbe.pdf",
+      "source": "Neurociência/Pensamento, Desenvolvimento da Linguagem e Comunicação Eficiente/10c2d159-c66a-4b1d-82ff-de8dedcdebbe.pdf"
+    },
+    {
+      "id": "pensamento-desenvolvimento-da-linguagem-e-comunicacao-1bd3a11f-8d6f-405d-adc5-3301610385ae",
+      "module": "Pensamento, Desenvolvimento da Linguagem e Comunicação Eficiente",
+      "title": "1bd3a11f-8d6f-405d-adc5-3301610385ae",
+      "kind": "PDF",
+      "size": 991084,
+      "path": "files/pensamento-desenvolvimento-da-linguagem-e-comunicacao/1bd3a11f-8d6f-405d-adc5-3301610385ae.pdf",
+      "source": "Neurociência/Pensamento, Desenvolvimento da Linguagem e Comunicação Eficiente/1bd3a11f-8d6f-405d-adc5-3301610385ae.pdf"
+    },
+    {
+      "id": "pensamento-desenvolvimento-da-linguagem-e-comunicacao-ee9cae6e-cca5-4262-b093-b2960c39051a",
+      "module": "Pensamento, Desenvolvimento da Linguagem e Comunicação Eficiente",
+      "title": "ee9cae6e-cca5-4262-b093-b2960c39051a",
+      "kind": "PDF",
+      "size": 496863,
+      "path": "files/pensamento-desenvolvimento-da-linguagem-e-comunicacao/ee9cae6e-cca5-4262-b093-b2960c39051a.pdf",
+      "source": "Neurociência/Pensamento, Desenvolvimento da Linguagem e Comunicação Eficiente/ee9cae6e-cca5-4262-b093-b2960c39051a.pdf"
+    },
+    {
+      "id": "resiliencia-inteligencia-emocional-e-influencia-aspect-estudo-de-caso-i",
+      "module": "Resiliência, Inteligência Emocional e Influência - Aspectos da Psicologia Positiva",
+      "title": "Estudo de Caso I",
+      "kind": "PDF",
+      "size": 171193,
+      "path": "files/resiliencia-inteligencia-emocional-e-influencia-aspect/estudo-de-caso-i.pdf",
+      "source": "Neurociência/Resiliência, Inteligência Emocional e Influência - Aspectos da Psicologia Positiva/Estudo de Caso I.pdf"
+    },
+    {
+      "id": "resiliencia-inteligencia-emocional-e-influencia-aspect-estudo-de-caso-ii",
+      "module": "Resiliência, Inteligência Emocional e Influência - Aspectos da Psicologia Positiva",
+      "title": "Estudo de Caso II",
+      "kind": "PDF",
+      "size": 171193,
+      "path": "files/resiliencia-inteligencia-emocional-e-influencia-aspect/estudo-de-caso-ii.pdf",
+      "source": "Neurociência/Resiliência, Inteligência Emocional e Influência - Aspectos da Psicologia Positiva/Estudo de Caso II.pdf"
+    },
+    {
+      "id": "resiliencia-inteligencia-emocional-e-influencia-aspect-ii-resiliencia-inteligencia-emocional-e-influencia-asp",
+      "module": "Resiliência, Inteligência Emocional e Influência - Aspectos da Psicologia Positiva",
+      "title": "II - Resiliência, Inteligência Emocional e Influência - Aspectos da Psicologia Positiva",
+      "kind": "PDF",
+      "size": 636538,
+      "path": "files/resiliencia-inteligencia-emocional-e-influencia-aspect/ii-resiliencia-inteligencia-emocional-e-influencia-asp.pdf",
+      "source": "Neurociência/Resiliência, Inteligência Emocional e Influência - Aspectos da Psicologia Positiva/II - Resiliência, Inteligência Emocional e Influência - Aspectos da Psicologia Positiva.pdf"
+    },
+    {
+      "id": "resiliencia-inteligencia-emocional-e-influencia-aspect-resiliencia-inteligencia-emocional-e-influencia-aspect",
+      "module": "Resiliência, Inteligência Emocional e Influência - Aspectos da Psicologia Positiva",
+      "title": "Resiliência, Inteligência Emocional e Influência - Aspectos da Psicologia Positiva",
+      "kind": "PDF",
+      "size": 685054,
+      "path": "files/resiliencia-inteligencia-emocional-e-influencia-aspect/resiliencia-inteligencia-emocional-e-influencia-aspect.pdf",
+      "source": "Neurociência/Resiliência, Inteligência Emocional e Influência - Aspectos da Psicologia Positiva/Resiliência, Inteligência Emocional e Influência - Aspectos da Psicologia Positiva.pdf"
+    }
+  ]
+};
+
+</script>
+    <script>
+/* enriched-content.js */
+window.NEURO_ENRICHED = {
+  sources: [
+    {
+      label: "OpenStax Psychology 2e - células do sistema nervoso",
+      url: "https://openstax.org/books/psychology-2e/pages/3-2-cells-of-the-nervous-system"
+    },
+    {
+      label: "OpenStax Psychology 2e - partes do sistema nervoso",
+      url: "https://openstax.org/books/psychology-2e/pages/3-3-parts-of-the-nervous-system"
+    },
+    {
+      label: "OpenStax Psychology 2e - memória",
+      url: "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions"
+    },
+    {
+      label: "OpenStax Psychology 2e - motivacao",
+      url: "https://openstax.org/books/psychology-2e/pages/10-1-motivation"
+    },
+    {
+      label: "OpenStax Psychology 2e - emoção",
+      url: "https://openstax.org/books/psychology-2e/pages/10-4-emotion"
+    },
+    {
+      label: "OpenStax Psychology 2e - personalidade",
+      url: "https://openstax.org/books/psychology-2e/pages/11-7-trait-theorists"
+    },
+    {
+      label: "NINDS - Brain Basics: Understanding Sleep",
+      url: "https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-understanding-sleep"
+    },
+    {
+      label: "NIMH - stress e ansiedade",
+      url: "https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet"
+    },
+    {
+      label: "NIMH - transtornos de ansiedade",
+      url: "https://www.nimh.nih.gov/health/topics/anxiety-disorders"
+    },
+    {
+      label: "NCCIH - meditação e mindfulness",
+      url: "https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety"
+    }
+  ],
+  modules: {
+    "Autorregulação": {
+      focus: "Entender como o corpo e o cérebro regulam atenção, estresse, sono, emoção e comportamento.",
+      concepts: [
+        "Autorregulação depende de monitoramento interno, controle inibitório, flexibilidade cognitiva e ajuste fisiologico.",
+        "Sono, respiracao, mindfulness e rotina reduzem carga alostatica quando usados como prática consistente, não como solução magica.",
+        "O sono participa da consolidação de memória, da comunicação neuronal e de processos de limpeza metabólica no cérebro.",
+        "Mindfulness pode ajudar em estresse, ansiedade e sono, mas a qualidade das evidências varia por população e protocolo."
+      ],
+      practice: [
+        "Explique a diferença entre estresse como resposta adaptativa e ansiedade persistente.",
+        "Monte uma rotina de sono com 3 intervenções comportamentais e explique o mecanismo esperado.",
+        "Relacione default mode network, metacognição e ruminação."
+      ],
+      sources: [6, 7, 8, 9]
+    },
+    "Emoções, sensações, percepção Como sentimos o mundo": {
+      focus: "Ligar sensação, percepção, avaliação cognitiva e resposta emocional.",
+      concepts: [
+        "Sensação e entrada de informação; percepção e interpretação ativa, moldada por contexto, expectativa e memória.",
+        "Emoções combinam experiência subjetiva, expressão, avaliação cognitiva e resposta fisiológica.",
+        "Estruturas límbicas, córtex pré-frontal e sistemas autonômicos cooperam na avaliação de ameaça, recompensa e relevância social.",
+        "A mesma ativação corporal pode ganhar significados diferentes conforme a interpretação da situação."
+      ],
+      practice: [
+        "Diferencie sensação, percepção e emoção usando um exemplo cotidiano.",
+        "Compare uma teoria fisiológica e uma teoria cognitiva da emoção.",
+        "Explique por que contexto e expectativa mudam o que percebemos."
+      ],
+      sources: [4, 0, 1]
+    },
+    "Estrutura do Funcionamento do Sistema Nervoso Central": {
+      focus: "Construir o mapa básico: neurônios, glia, sinapses, SNC, SNP e divisão autonômica.",
+      concepts: [
+        "Neurônios processam informação por sinais elétricos e comunicação química nas sinapses.",
+        "Glia não é apenas suporte: participa de isolamento, nutrição, resposta imune e ambiente funcional do tecido nervoso.",
+        "O SNC integra informação e coordena respostas; o SNP conecta corpo, musculos, órgãos e sentidos ao SNC.",
+        "Sistemas simpatico e parassimpatico ajustam energia, alerta, recuperação e digestão."
+      ],
+      practice: [
+        "Desenhe o caminho de uma informação sensorial até uma resposta motora.",
+        "Explique potencial de acao sem usar jargões técnicos.",
+        "Compare SNC, SNP, somatico e autonomico."
+      ],
+      sources: [0, 1]
+    },
+    "Fundamentos da Neurociência e do Comportamento Humano": {
+      focus: "Usar a neurociencia como ponte entre corpo, mente, ambiente e comportamento.",
+      concepts: [
+        "Comportamento humano emerge de circuitos neurais, experiência, aprendizagem, contexto social e estado corporal.",
+        "A comunicação neural e eletroquímica: eletrica no axonio, química na sinapse.",
+        "Neurotransmissores não significam uma emoção única; eles modulam circuitos e dependem de receptor, região e contexto.",
+        "Explicações neurobiológicas ficam melhores quando evitam reducionismo do tipo 'dopamina e prazer'."
+      ],
+      practice: [
+        "Explique por que uma mesma molécula pode ter efeitos diferentes em circuitos diferentes.",
+        "Relacione comportamento, ambiente e sistema nervoso em um caso real.",
+        "Liste 5 conceitos que toda disciplina posterior depende."
+      ],
+      sources: [0, 1]
+    },
+    "Inteligência e Criatividade no desempenho de Novas Habilidades": {
+      focus: "Entender aprendizagem de habilidades como treino, feedback, memória e flexibilidade.",
+      concepts: [
+        "Aprender uma habilidade envolve atenção, prática deliberada, memória de trabalho, feedback e consolidação.",
+        "Criatividade combina conhecimento previo, recombinacao, tolerancia a erro e alternancia entre foco e exploração.",
+        "Plasticidade não é 'o cérebro faz qualquer coisa'; ela depende de repetição, saliência, sono, emoção e contexto.",
+        "Desempenho melhora quando a prática alterna recuperação ativa, dificuldade desejável e pausas."
+      ],
+      practice: [
+        "Crie um plano de 7 dias para aprender uma habilidade nova usando recuperação ativa.",
+        "Explique a diferença entre repetir e práticar deliberadamente.",
+        "Relacione sono e consolidação de memória."
+      ],
+      sources: [2, 6, 0]
+    },
+    "Motivação e Alta Performance - talento para tomada de decisão e resolução de problemas": {
+      focus: "Conectar motivacao, recompensa, metas, vieses e tomada de decisao.",
+      concepts: [
+        "Motivação não é só vontade: envolve necessidades, incentivo, expectativa, emoção e ambiente.",
+        "Alta performance depende de energia, recuperação, foco, feedback e escolha de metas mensuraveis.",
+        "Decisões humanas usam atalhos mentais; isso economiza energia, mas abre espaco para vieses.",
+        "Resolver problemas exige alternar analise lenta, intuição treinada e revisão de evidências."
+      ],
+      practice: [
+        "Transforme uma meta vaga em meta observavel e revisavel.",
+        "Identifique dois vieses que podem afetar uma decisao profissional.",
+        "Explique por que descanso também faz parte de alta performance."
+      ],
+      sources: [3, 7]
+    },
+    "Neurobusiness - Inovação em Administração. Marketing w Economia Comportamental": {
+      focus: "Aplicar neurociencia e economia comportamental sem cair em neuromitos de marketing.",
+      concepts: [
+        "Economia comportamental estuda decisões reais, com vieses, contexto, emoção, aversao a perda e enquadramento.",
+        "Marketing ético usa conhecimento sobre atenção, memória e escolha para clareza, não para manipulação opaca.",
+        "Neuromarketing precisa de cautela: uma ativação cerebral isolada não prova desejo, compra ou preferência.",
+        "Boas decisões de negócio combinam dados comportamentais, teste, contexto e limites éticos."
+      ],
+      practice: [
+        "Reescreva uma oferta mudando o enquadramento sem esconder informação.",
+        "Liste três riscos éticos de aplicar vieses cognitivos em marketing.",
+        "Explique aversao a perda com um exemplo de precificação."
+      ],
+      sources: [3, 4]
+    },
+    "Neurociência da Educação - Atenção, Plasticidade, Aprendizagem e Memória": {
+      focus: "Transformar estudo em aprendizagem duradoura.",
+      concepts: [
+        "Atenção seleciona o que entra em processamento; memória depende de codificação, armazenamento e recuperação.",
+        "Recuperacao ativa costuma ser mais poderosa que releitura passiva para fixar conteúdo.",
+        "Aprendizagem melhora com espaçamento, intercalação, exemplos concretos e feedback.",
+        "Sono e emoção influênciam consolidação, disponibilidade cognitiva e motivacao para aprender."
+      ],
+      practice: [
+        "Converta um PDF em 10 perguntas de recuperação ativa.",
+        "Monte uma revisão espaçada para uma disciplina de 4 semanas.",
+        "Explique por que grifar muito pode dar falsa sensação de domínio."
+      ],
+      sources: [2, 6, 0]
+    },
+    "Neuroquímica Comportamental - Hormonios, Neurotransmissores, toxinas e drogas": {
+      focus: "Entender moléculas como moduladoras de circuitos, comportamento e estado corporal.",
+      concepts: [
+        "Neurotransmissores atravessam a fenda sináptica, ligam-se a receptores e podem excitar, inibir ou modular uma resposta.",
+        "Agonistas, antagonistas e inibidores de recaptação mudam a sinalização por caminhos diferentes.",
+        "Hormônios atuam em escalas temporais mais amplas e integram cérebro, corpo e ambiente.",
+        "Drogas e toxinas podem alterar circuitos de recompensa, alerta, sono, dor e controle inibitório."
+      ],
+      practice: [
+        "Compare agonista, antagonista e inibidor de recaptação.",
+        "Explique por que dopamina não deve ser resumida a prazer.",
+        "Relacione GABA, sono e reducao de excitabilidade."
+      ],
+      sources: [0, 6]
+    },
+    "Neuroquímica do Comportamento": {
+      focus: "Revisar como química cerebral vira tendencia de comportamento, sem determinismo simples.",
+      concepts: [
+        "A função de uma substância depende do circuito onde atua e dos receptores disponíveis.",
+        "Glutamato e GABA organizam grande parte do equilibrio excitação-inibição.",
+        "Serotonina, dopamina, noradrenalina e acetilcolina participam de humor, saliência, alerta, memória e aprendizagem.",
+        "Comportamento e resultado de redes, não de uma única molécula isolada."
+      ],
+      practice: [
+        "Crie uma tabela de neurotransmissores com função, risco de simplificacao e exemplo.",
+        "Explique equilibrio excitação-inibição.",
+        "Aplique a ideia de rede a um comportamento complexo."
+      ],
+      sources: [0]
+    },
+    "Os Estados de Consciência e o Comportamento Humano": {
+      focus: "Comparar vigília, sono, sonho, meditação, atenção e estados alterados.",
+      concepts: [
+        "Consciência varia em nivel de alerta, conteúdo mental, controle atencional e relação com o ambiente.",
+        "Sono tem estágios não REM e REM, com padrões cerebrais e funções diferentes.",
+        "REM tende a envolver sonhos mais vividos e aumento de atividade da amigdala.",
+        "Meditacao e mindfulness treinam atenção e monitoramento, mas seus efeitos dependem do protocolo e da pessoa."
+      ],
+      practice: [
+        "Compare sono REM, sono profundo e vigília focada.",
+        "Explique como ritmo circadiano e homeostase do sono trabalham juntos.",
+        "Diferencie estado de consciência de conteúdo da consciência."
+      ],
+      sources: [6, 9]
+    },
+    "Pensamento, Desenvolvimento da Linguagem e Comúnicação Eficiente": {
+      focus: "Entender pensamento e linguagem como ferramentas cognitivas, sociais e emocionais.",
+      concepts: [
+        "Linguagem organiza comunicação, memória, narrativas pessoais e aprendizagem social.",
+        "Comúnicacao eficiente depende de intenção, contexto, escuta, feedback e regulação emocional.",
+        "Pensamento usa conceitos, categorias, imagens mentais, regras e heurísticas.",
+        "Falhas de comunicação muitas vezes são falhas de inferência, não apenas de vocabulário."
+      ],
+      practice: [
+        "Reescreva um conceito técnico em linguagem para paciente, aluno e equipe.",
+        "Explique como emoção altera comunicação em conflito.",
+        "Monte um roteiro de feedback baseado em observação, impacto e pedido."
+      ],
+      sources: [4, 3]
+    },
+    "PERSONALIDADE, EMPATIA E OS ASPECTOS BIOPSICOSSOCIAIS DO DESENVOLVIMENTO HUMANO": {
+      focus: "Integrar traços, desenvolvimento, empatia, ambiente e relações.",
+      concepts: [
+        "Modelos de traços ajudam a descrever padrões relativamente estáveis, mas não explicam tudo sozinhos.",
+        "Desenvolvimento humano combina biologia, vinculos, cultura, aprendizagem e eventos de vida.",
+        "Empatia inclui componentes afetivos e cognitivos: sentir com o outro e compreender a perspectiva do outro.",
+        "Uma leitura biopsicossocial evita reduzir a pessoa a diagnóstico, traco ou cérebro."
+      ],
+      practice: [
+        "Analise um caso usando fatores biológicos, psicologicos e sociais.",
+        "Diferencie empatia afetiva, empatia cognitiva e compaixao.",
+        "Explique por que traços não são destino."
+      ],
+      sources: [5, 4]
+    },
+    "Resiliência, Inteligência Emocional e Influência - Aspectos da Psicologia Positiva": {
+      focus: "Estudar adaptacao, regulação emocional, sentido, relações e influência social.",
+      concepts: [
+        "Resiliência e processo de adaptacao, não ausência de sofrimento.",
+        "Inteligência emocional envolve perceber, nomear, compreender e regular emoções em si e nas relações.",
+        "Estresse crônico pode afetar sono, imunidade, digestão, sistema cardiovascular e humor.",
+        "Influencia saudável combina clareza, confiança, reciprocidade e respeito a autonomia."
+      ],
+      practice: [
+        "Monte um plano de regulação emocional para uma semana estressante.",
+        "Explique a diferença entre tolerar desconforto e ignorar limites.",
+        "Crie uma intervenção de influência sem manipulação."
+      ],
+      sources: [7, 8, 4]
+    },
+    "Material Geral": {
+      focus: "Usar materiais avulsos como revisão transversal.",
+      concepts: [
+        "Comece pelos fundamentos: neurônio, sinapse, SNC/SNP, sono, memória, emoção e comportamento.",
+        "Depois conecte cada disciplina a perguntas aplicadas: educação, clínica, negócio, comunicação e autorregulação.",
+        "Quando um PDF for pouco pesquisavel, use o guia enriquecido como mapa e o arquivo como referência visual."
+      ],
+      practice: [
+        "Escolha um material avulso e transforme em 5 perguntas.",
+        "Relacione o tema com pelo menos duas disciplinas.",
+        "Registre um exemplo prático de aplicação."
+      ],
+      sources: [0, 1, 2]
+    }
+  }
+};
+
+</script>
+    <script>
+/* material-insights.js */
+window.NEURO_MATERIAL_INSIGHTS = {
+  "files/autorregulacao/54f0f0dc-f0ab-47fa-afe9-7207993d1793.pdf": {
+    "pagesChecked": 8,
+    "textChars": 20560,
+    "density": "alto"
+  },
+  "files/autorregulacao/97160f02-7d58-48f2-a134-95dcc792d5a6.pdf": {
+    "pagesChecked": 12,
+    "textChars": 83075,
+    "density": "alto"
+  },
+  "files/autorregulacao/abordagem-terapeutica-da-medicina.pdf": {
+    "pagesChecked": 12,
+    "textChars": 26860,
+    "density": "alto"
+  },
+  "files/autorregulacao/ae4d4984-f8dd-4623-918d-eda6d9c9d3e1-1.pdf": {
+    "pagesChecked": 12,
+    "textChars": 42188,
+    "density": "alto"
+  },
+  "files/autorregulacao/ae4d4984-f8dd-4623-918d-eda6d9c9d3e1.pdf": {
+    "pagesChecked": 12,
+    "textChars": 42188,
+    "density": "alto"
+  },
+  "files/autorregulacao/beneficios-da-medicina-integrativa-e-os-desafios-para.pdf": {
+    "pagesChecked": 10,
+    "textChars": 41421,
+    "density": "alto"
+  },
+  "files/autorregulacao/ciencia-do-cerebro-parte-1.pdf": {
+    "pagesChecked": 12,
+    "textChars": 45986,
+    "density": "alto"
+  },
+  "files/autorregulacao/ciencia-do-cerebro-parte-2.pdf": {
+    "pagesChecked": 12,
+    "textChars": 60519,
+    "density": "alto"
+  },
+  "files/autorregulacao/d6a3ac0f-1333-41f7-a337-a669df2d2dac.pdf": {
+    "pagesChecked": 9,
+    "textChars": 49774,
+    "density": "alto"
+  },
+  "files/autorregulacao/default-mode-network.pdf": {
+    "pagesChecked": 12,
+    "textChars": 1547,
+    "density": "medio"
+  },
+  "files/autorregulacao/estudo-de-caso.pdf": {
+    "pagesChecked": 3,
+    "textChars": 2976,
+    "density": "alto"
+  },
+  "files/autorregulacao/material-da-disciplina.pdf": {
+    "pagesChecked": 12,
+    "textChars": 2199,
+    "density": "medio"
+  },
+  "files/autorregulacao/medicina-integrativa-2.pdf": {
+    "pagesChecked": 12,
+    "textChars": 3293,
+    "density": "alto"
+  },
+  "files/autorregulacao/medicina-integrativa.pdf": {
+    "pagesChecked": 6,
+    "textChars": 24821,
+    "density": "alto"
+  },
+  "files/autorregulacao/metacognicao.pdf": {
+    "pagesChecked": 12,
+    "textChars": 2665,
+    "density": "alto"
+  },
+  "files/autorregulacao/mindfulness-e-meditacao-para-alivio-do-estresse-revisa.pdf": {
+    "pagesChecked": 12,
+    "textChars": 41130,
+    "density": "alto"
+  },
+  "files/autorregulacao/neurociencia-do-sono.pdf": {
+    "pagesChecked": 9,
+    "textChars": 2158,
+    "density": "medio"
+  },
+  "files/autorregulacao/neurociencias.pdf": {
+    "pagesChecked": 12,
+    "textChars": 28735,
+    "density": "alto"
+  },
+  "files/autorregulacao/neurofeedback.pdf": {
+    "pagesChecked": 12,
+    "textChars": 5402,
+    "density": "alto"
+  },
+  "files/autorregulacao/praticas-de-yoga.pdf": {
+    "pagesChecked": 12,
+    "textChars": 1038,
+    "density": "medio"
+  },
+  "files/autorregulacao/praticas-integrativas-e-complementares-em-saude-no-enf.pdf": {
+    "pagesChecked": 12,
+    "textChars": 34870,
+    "density": "alto"
+  },
+  "files/autorregulacao/questionario-de-autoavaliacao-do-sono.pdf": {
+    "pagesChecked": 3,
+    "textChars": 3049,
+    "density": "alto"
+  },
+  "files/emocoes-sensacoes-percepcao-como-sentimos-o-mundo/artigo-1.pdf": {
+    "pagesChecked": 12,
+    "textChars": 43225,
+    "density": "alto"
+  },
+  "files/emocoes-sensacoes-percepcao-como-sentimos-o-mundo/artigo-2.pdf": {
+    "pagesChecked": 12,
+    "textChars": 98034,
+    "density": "alto"
+  },
+  "files/emocoes-sensacoes-percepcao-como-sentimos-o-mundo/artigo-3.pdf": {
+    "pagesChecked": 12,
+    "textChars": 44004,
+    "density": "alto"
+  },
+  "files/emocoes-sensacoes-percepcao-como-sentimos-o-mundo/artigo-4.pdf": {
+    "pagesChecked": 12,
+    "textChars": 27921,
+    "density": "alto"
+  },
+  "files/emocoes-sensacoes-percepcao-como-sentimos-o-mundo/artigo-5.pdf": {
+    "pagesChecked": 12,
+    "textChars": 56454,
+    "density": "alto"
+  },
+  "files/emocoes-sensacoes-percepcao-como-sentimos-o-mundo/f6f756d8-88b6-4fe6-8aaf-84f0285e7e57.pdf": {
+    "pagesChecked": 12,
+    "textChars": 1189,
+    "density": "medio"
+  },
+  "files/emocoes-sensacoes-percepcao-como-sentimos-o-mundo/livro.pdf": {
+    "pagesChecked": 12,
+    "textChars": 8203,
+    "density": "alto"
+  },
+  "files/estrutura-do-funcionamento-do-sistema-nervoso-central/05b3c600-3a16-45bc-9ac1-5d4d02da9520.pdf": {
+    "pagesChecked": 12,
+    "textChars": 6702,
+    "density": "alto"
+  },
+  "files/fundamentos-da-neurociencia-e-do-comportamento-humano/fundamentos-da-neurociencia-e-do-comportamento-humano.pdf": {
+    "pagesChecked": 12,
+    "textChars": 1491,
+    "density": "medio"
+  },
+  "files/inteligencia-e-criatividade-no-desempenho-de-novas-hab/6d23d0c4-1827-4745-acbd-7ad0d5b85eed.pdf": {
+    "pagesChecked": 12,
+    "textChars": 5816,
+    "density": "alto"
+  },
+  "files/inteligencia-e-criatividade-no-desempenho-de-novas-hab/ad7be056-6ae4-40af-b110-933c3db154a2.pdf": {
+    "pagesChecked": 12,
+    "textChars": 3962,
+    "density": "alto"
+  },
+  "files/motivacao-e-alta-performance-talento-para-tomada-de-de/apresentacao-1.pdf": {
+    "pagesChecked": 12,
+    "textChars": 0,
+    "density": "visual"
+  },
+  "files/neurobusiness-inovacao-em-administracao-marketing-w-ec/estudo-de-caso.pdf": {
+    "pagesChecked": 4,
+    "textChars": 4589,
+    "density": "alto"
+  },
+  "files/neurobusiness-inovacao-em-administracao-marketing-w-ec/neurobusiness-inovacao-em-administracao-marketing-w-ec.pdf": {
+    "pagesChecked": 12,
+    "textChars": 8791,
+    "density": "alto"
+  },
+  "files/neurociencia-da-educacao-atencao-plasticidade-aprendiz/2cf89bfb-6fd7-4fa8-b241-08a767ff785d.pdf": {
+    "pagesChecked": 12,
+    "textChars": 2472,
+    "density": "alto"
+  },
+  "files/neurociencia-da-educacao-atencao-plasticidade-aprendiz/apresentacao-1.pdf": {
+    "pagesChecked": 12,
+    "textChars": 1215,
+    "density": "medio"
+  },
+  "files/neurociencia-da-educacao-atencao-plasticidade-aprendiz/apresentacao-2.pdf": {
+    "pagesChecked": 12,
+    "textChars": 193,
+    "density": "visual"
+  },
+  "files/neurociencia-da-educacao-atencao-plasticidade-aprendiz/apresentacao-3.pdf": {
+    "pagesChecked": 12,
+    "textChars": 2472,
+    "density": "alto"
+  },
+  "files/neurociencia-da-educacao-atencao-plasticidade-aprendiz/b73a4916-2f10-4b84-a3f5-d8ba08b02c42.pdf": {
+    "pagesChecked": 12,
+    "textChars": 1215,
+    "density": "medio"
+  },
+  "files/neurociencia-da-educacao-atencao-plasticidade-aprendiz/e722ae9f-b889-4735-8f3b-36e8e226853e.pdf": {
+    "pagesChecked": 12,
+    "textChars": 193,
+    "density": "visual"
+  },
+  "files/neuroquimica-comportamental-hormonios-neurotransmissor/neuroquimica-comportamental-hormonios-neurotranmissore.pdf": {
+    "pagesChecked": 12,
+    "textChars": 5045,
+    "density": "alto"
+  },
+  "files/neuroquimica-do-comportamento/neuroquimica-do-comportamento.pdf": {
+    "pagesChecked": 12,
+    "textChars": 5045,
+    "density": "alto"
+  },
+  "files/os-estados-de-consciencia-e-o-comportamento-humano/0b3bcd1c-eb8a-41fa-b4ea-91f1c0872099.pdf": {
+    "pagesChecked": 12,
+    "textChars": 3018,
+    "density": "alto"
+  },
+  "files/os-estados-de-consciencia-e-o-comportamento-humano/19f1c712-b1fd-47b5-8597-c3d70e821736.pdf": {
+    "pagesChecked": 12,
+    "textChars": 9762,
+    "density": "alto"
+  },
+  "files/os-estados-de-consciencia-e-o-comportamento-humano/24cc30ad-521a-40e6-8f67-11c6c201457a.pdf": {
+    "pagesChecked": 12,
+    "textChars": 1761,
+    "density": "medio"
+  },
+  "files/os-estados-de-consciencia-e-o-comportamento-humano/28304f1e-04a2-41fa-a039-d2911631ce1a.pdf": {
+    "pagesChecked": 12,
+    "textChars": 2957,
+    "density": "alto"
+  },
+  "files/os-estados-de-consciencia-e-o-comportamento-humano/5839429a-5d73-4c3d-af14-441d0a668114.pdf": {
+    "pagesChecked": 12,
+    "textChars": 1599,
+    "density": "medio"
+  },
+  "files/os-estados-de-consciencia-e-o-comportamento-humano/baf1ba94-8fe9-4003-b4c8-aa78aa9b30ec.pdf": {
+    "pagesChecked": 12,
+    "textChars": 2948,
+    "density": "alto"
+  },
+  "files/pensamento-desenvolvimento-da-linguagem-e-comunicacao/10c2d159-c66a-4b1d-82ff-de8dedcdebbe.pdf": {
+    "pagesChecked": 12,
+    "textChars": 3868,
+    "density": "alto"
+  },
+  "files/pensamento-desenvolvimento-da-linguagem-e-comunicacao/1bd3a11f-8d6f-405d-adc5-3301610385ae.pdf": {
+    "pagesChecked": 12,
+    "textChars": 2867,
+    "density": "alto"
+  },
+  "files/pensamento-desenvolvimento-da-linguagem-e-comunicacao/ee9cae6e-cca5-4262-b093-b2960c39051a.pdf": {
+    "pagesChecked": 12,
+    "textChars": 3170,
+    "density": "alto"
+  },
+  "files/personalidade-empatia-e-os-aspectos-biopsicossociais-d/estudo-de-caso.pdf": {
+    "pagesChecked": 5,
+    "textChars": 6511,
+    "density": "alto"
+  },
+  "files/personalidade-empatia-e-os-aspectos-biopsicossociais-d/personalidade-empatia-e-os-aspectos-biopsicossociais-d-2.pdf": {
+    "pagesChecked": 12,
+    "textChars": 7549,
+    "density": "alto"
+  },
+  "files/personalidade-empatia-e-os-aspectos-biopsicossociais-d/personalidade-empatia-e-os-aspectos-biopsicossociais-d-3.pdf": {
+    "pagesChecked": 12,
+    "textChars": 7654,
+    "density": "alto"
+  },
+  "files/personalidade-empatia-e-os-aspectos-biopsicossociais-d/personalidade-empatia-e-os-aspectos-biopsicossociais-d-4.pdf": {
+    "pagesChecked": 12,
+    "textChars": 7549,
+    "density": "alto"
+  },
+  "files/personalidade-empatia-e-os-aspectos-biopsicossociais-d/personalidade-empatia-e-os-aspectos-biopsicossociais-d.pdf": {
+    "pagesChecked": 12,
+    "textChars": 4117,
+    "density": "alto"
+  },
+  "files/resiliencia-inteligencia-emocional-e-influencia-aspect/estudo-de-caso-i.pdf": {
+    "pagesChecked": 2,
+    "textChars": 2230,
+    "density": "alto"
+  },
+  "files/resiliencia-inteligencia-emocional-e-influencia-aspect/estudo-de-caso-ii.pdf": {
+    "pagesChecked": 2,
+    "textChars": 2230,
+    "density": "alto"
+  },
+  "files/resiliencia-inteligencia-emocional-e-influencia-aspect/ii-resiliencia-inteligencia-emocional-e-influencia-asp.pdf": {
+    "pagesChecked": 12,
+    "textChars": 4622,
+    "density": "alto"
+  },
+  "files/resiliencia-inteligencia-emocional-e-influencia-aspect/resiliencia-inteligencia-emocional-e-influencia-aspect.pdf": {
+    "pagesChecked": 12,
+    "textChars": 5429,
+    "density": "alto"
+  }
+};
+
+</script>
+    <script>
+/* visual-lessons.js */
+window.NEURO_VISUAL_LESSONS = [
+  {
+    module: "Motivação e Alta Performance - talento para tomada de decisão e resolução de problemas",
+    material: "Apresentação 1",
+    status: "PDF visual analisado por amostragem",
+    theme: "Funções executivas e performance",
+    summary: "A apresentação organiza performance como resultado de funções executivas: planejamento, controle atencional, memória operacional, regulação emocional, flexibilidade cognitiva e metacognição. O foco visual está em como o córtex pré-frontal ajuda a preparar, apontar, executar, monitorar e ajustar o comportamento diante de metas.",
+    keyPoints: [
+      "Memória operacional mantém informações relevantes ativas enquanto a pessoa resolve uma tarefa.",
+      "Regulação emocional depende de comunicação entre sistemas de avaliação afetiva e controle pré-frontal.",
+      "Flexibilidade cognitiva é a capacidade de mudar a rota quando o ambiente exige outra estratégia.",
+      "Metacognição é conhecer e monitorar os próprios processos mentais, inclusive variáveis da pessoa, da tarefa e da estratégia."
+    ],
+    studyActions: [
+      "Escolha uma meta real e descreva quais funções executivas ela exige.",
+      "Liste sinais de falha em memória operacional, regulação emocional e flexibilidade cognitiva.",
+      "Use metacognição: antes de estudar, diga sua estratégia; depois, avalie se ela funcionou."
+    ],
+    flashcards: [
+      {
+        front: "O que a memória operacional faz na performance?",
+        back: "Mantém informações relevantes ativas enquanto a pessoa compara opções, resolve uma tarefa e ajusta a ação."
+      },
+      {
+        front: "Por que flexibilidade cognitiva importa?",
+        back: "Porque permite mudar a estratégia quando o plano atual não responde mais às exigências do ambiente."
+      },
+      {
+        front: "Como a metacognição ajuda o estudo?",
+        back: "Ela permite planejar, monitorar e corrigir a própria forma de aprender em vez de apenas repetir conteúdo."
+      }
+    ]
+  },
+  {
+    module: "Neurociência da Educação - Atenção, Plasticidade, Aprendizagem e Memória",
+    material: "Apresentação 2 / e722ae9f-b889-4735-8f3b-36e8e226853e",
+    status: "PDF visual analisado por amostragem; os dois arquivos são duplicados",
+    theme: "Aprendizagem, tecnologia e educação contemporânea",
+    summary: "A apresentação discute a transição da escola tradicional para experiências mais cooperativas, digitais e centradas no aluno. Aparecem temas como pirâmide de aprendizagem, cultura midiática, BNCC, alfabetização na educação infantil, gerações, smartphones, millennials e educação 6.0.",
+    keyPoints: [
+      "A aprendizagem ativa aparece como eixo: discutir, praticar, ensinar e criar tendem a engajar mais do que apenas ouvir ou ler.",
+      "Tecnologia não é só ferramenta; ela muda atenção, linguagem, relações e expectativas dos estudantes.",
+      "A BNCC é apresentada como referência para experiências de escuta, fala, pensamento, imaginação e letramento inicial.",
+      "Educação 6.0 enfatiza soft skills, empatia, criatividade, inteligência relacional, pensamento de design, resolução de problemas e cultura empreendedora."
+    ],
+    studyActions: [
+      "Transforme um tópico da disciplina em uma atividade ativa de 15 minutos.",
+      "Compare escola tradicional, escola cooperativa e educação mediada por tecnologia.",
+      "Crie uma pergunta crítica: quando a tecnologia ajuda a aprender e quando apenas dispersa?"
+    ],
+    flashcards: [
+      {
+        front: "Qual é a diferença entre tecnologia como ferramenta e tecnologia como cultura?",
+        back: "Como ferramenta, ela apoia uma tarefa. Como cultura, ela muda atenção, linguagem, expectativas e formas de relação."
+      },
+      {
+        front: "O que a educação 6.0 enfatiza?",
+        back: "Soft skills, empatia, criatividade, inteligência relacional, resolução de problemas e cultura empreendedora."
+      },
+      {
+        front: "Quando a aprendizagem ativa tende a funcionar melhor?",
+        back: "Quando o estudante precisa discutir, praticar, criar, ensinar ou aplicar o conteúdo em uma situação concreta."
+      }
+    ]
+  }
+];
+
+</script>
+    <script>
+/* learning-paths.js */
+window.NEURO_LEARNING_PATHS = {
+  "Autorregulação": [
+    {
+      title: "Neurociência: ciência do cérebro",
+      tag: "visão geral",
+      source: "Ciência do Cérebro - Partes 1 e 2",
+      lesson: "O cérebro é apresentado como um órgão de aproximadamente 1,5 kg, formado por bilhões de células organizadas em redes elétricas e químicas. A neurociência integra biologia molecular, anatomia, fisiologia, farmacologia, psicologia experimental e medicina para explicar sensação, movimento, aprendizagem, memória, sono, stress e saúde mental.",
+      keyIdeas: [
+        "O comportamento humano surge da atividade coordenada de redes nervosas.",
+        "O cérebro não nasce pronto: desenvolve-se gradualmente e muda ao longo da vida.",
+        "Plasticidade sináptica ajuda a explicar aprendizagem e memória.",
+        "Sono, stress, dor, drogas e doença alteram o funcionamento cerebral."
+      ],
+      questions: [
+        "Por que neurociência não é uma disciplina única, mas uma área integradora?",
+        "Como o cérebro pode ser ao mesmo tempo biológico, psicológico e social?"
+      ]
+    },
+    {
+      title: "Sistema nervoso: estrutura básica",
+      tag: "fundamentos",
+      source: "Ciência do Cérebro - Parte 1",
+      lesson: "O sistema nervoso reúne cérebro, medula espinhal e nervos periféricos. Seus elementos centrais são neurônios e células da glia. Neurônios sensoriais detectam estímulos, neurônios motores organizam ações e interneurônios conectam circuitos responsáveis por reflexos, integração e funções superiores.",
+      keyIdeas: [
+        "Neurônios recebem, integram e transmitem informação.",
+        "A glia participa do suporte físico, metabólico e funcional do tecido nervoso.",
+        "Tálamo, hipotálamo, gânglios da base, cerebelo e córtex têm funções complementares.",
+        "O córtex cerebral humano é altamente dobrado, aumentando a área funcional disponível."
+      ],
+      questions: [
+        "Qual é a diferença entre neurônio sensorial, neurônio motor e interneurônio?",
+        "Por que a glia não deve ser entendida como simples 'cola' do sistema nervoso?"
+      ]
+    },
+    {
+      title: "Neurônios e potencial de ação",
+      tag: "neurofisiologia",
+      source: "Ciência do Cérebro - Parte 1",
+      lesson: "A comunicação neuronal combina eletricidade e química. Dendrites recebem sinais, o corpo celular integra excitação e inibição, e o axônio transmite a mensagem. Quando a soma dos sinais ultrapassa determinado limiar, surge o potencial de ação.",
+      keyIdeas: [
+        "Sinapses podem excitar ou inibir o neurônio.",
+        "O neurônio funciona como uma calculadora biológica que soma e subtrai sinais.",
+        "Potenciais de ação permitem comunicação rápida ao longo do axônio.",
+        "A atividade de um neurônio só ganha sentido dentro da rede em que ele está inserido."
+      ],
+      questions: [
+        "Como excitação e inibição participam de uma decisão neural?",
+        "Por que o potencial de ação é essencial para integrar corpo, cérebro e comportamento?"
+      ]
+    },
+    {
+      title: "Mensageiros químicos, drogas e consciência",
+      tag: "neuroquímica",
+      source: "Ciência do Cérebro - Parte 1",
+      lesson: "Neurotransmissores atravessam a fenda sináptica e se ligam a receptores para modular a atividade neural. Glutamato é um importante neurotransmissor excitatório, enquanto GABA e glicina atuam na inibição. Drogas podem alterar esses sistemas e modificar alerta, humor, percepção, prazer, sono e consciência.",
+      keyIdeas: [
+        "A transmissão sináptica depende de liberação, recepção e remoção de mensageiros químicos.",
+        "Excitação sem inibição produziria um sistema desorganizado.",
+        "Drogas atuam em circuitos existentes, intensificando, bloqueando ou distorcendo sinais.",
+        "Alterar consciência não é apenas uma experiência subjetiva: envolve mudanças neuroquímicas reais."
+      ],
+      questions: [
+        "Por que equilíbrio entre excitação e inibição é tão importante?",
+        "Como uma droga pode modificar comportamento sem 'criar' uma função nova no cérebro?"
+      ]
+    },
+    {
+      title: "Tacto, dor e percepção corporal",
+      tag: "sensação",
+      source: "Ciência do Cérebro - Parte 1",
+      lesson: "O tato conecta o corpo ao mundo. Receptores distribuídos pela pele captam pressão, vibração, temperatura e estímulos potencialmente nocivos. Quando estímulos ameaçam lesar o tecido, nociceptores iniciam sinais de dor e reflexos de defesa.",
+      keyIdeas: [
+        "Dor é proteção, mas também pode se tornar sofrimento persistente.",
+        "A representação corporal no córtex não é proporcional ao tamanho real do corpo.",
+        "Áreas com maior densidade de receptores ganham maior espaço cortical.",
+        "Percepção corporal depende de receptores, vias nervosas e interpretação cerebral."
+      ],
+      questions: [
+        "Por que mãos e boca tendem a ocupar grande representação cortical?",
+        "Como a dor pode ser útil e, ao mesmo tempo, tornar-se um problema clínico?"
+      ]
+    },
+    {
+      title: "Visão, movimento e ação",
+      tag: "percepção e performance",
+      source: "Ciência do Cérebro - Parte 1",
+      lesson: "Ver e agir exigem mais do que captar imagens. O cérebro interpreta cor, movimento, profundidade e forma; depois coordena músculos, postura e intenção. Movimentos simples, como apanhar uma bola, dependem de previsão, integração sensorial e ajuste motor contínuo.",
+      keyIdeas: [
+        "Percepção visual é uma construção ativa do cérebro.",
+        "Áreas visuais especializadas processam características como cor e movimento.",
+        "Movimento envolve córtex motor, cerebelo, gânglios da base e feedback sensorial.",
+        "Performance depende de integração entre percepção, decisão e execução."
+      ],
+      questions: [
+        "Por que ver movimento não é o mesmo que registrar imagens separadas?",
+        "Como o cérebro ajusta uma ação enquanto ela está acontecendo?"
+      ]
+    },
+    {
+      title: "Desenvolvimento, dislexia e diferenças de aprendizagem",
+      tag: "neurodesenvolvimento",
+      source: "Ciência do Cérebro - Parte 1",
+      lesson: "O cérebro se forma a partir de processos de desenvolvimento que organizam células, regiões e conexões. Alterações nesse percurso podem afetar habilidades específicas. A dislexia é tratada como exemplo de dificuldade relacionada à leitura e ao processamento visual/linguístico, sem reduzir a pessoa à dificuldade.",
+      keyIdeas: [
+        "Desenvolvimento cerebral depende de genes, ambiente e organização de conexões.",
+        "Ler e escrever são invenções culturais que o cérebro aprende a sustentar.",
+        "Dificuldades de aprendizagem podem envolver circuitos específicos.",
+        "Compreender mecanismos ajuda a criar intervenções mais justas."
+      ],
+      questions: [
+        "Por que ler exige adaptação de sistemas cerebrais mais antigos?",
+        "Como a neurociência pode ajudar sem rotular o estudante?"
+      ]
+    },
+    {
+      title: "Plasticidade, aprendizagem e memória",
+      tag: "aprendizagem",
+      source: "Ciência do Cérebro - Parte 1",
+      lesson: "Plasticidade é a capacidade do cérebro de mudar com experiência, uso e aprendizagem. A força das sinapses pode aumentar ou diminuir; receptores como NMDA participam de mecanismos moleculares ligados à aprendizagem. Memória envolve sistemas diferentes, como memória de trabalho, episódica e semântica.",
+      keyIdeas: [
+        "Plasticidade não é ilimitada: ela depende de prática, contexto, atenção e estado corporal.",
+        "Memória de trabalho sustenta informação ativa para planejar, falar e decidir.",
+        "Memória episódica registra experiências vividas.",
+        "Aprender muda circuitos, não apenas acumula informação."
+      ],
+      questions: [
+        "Qual é a diferença entre memória de trabalho e memória episódica?",
+        "Por que revisão ativa tende a ser melhor do que releitura passiva?"
+      ]
+    },
+    {
+      title: "Stress, eixo HPA e corpo",
+      tag: "autorregulação",
+      source: "Ciência do Cérebro - Parte 2",
+      lesson: "O stress mobiliza respostas corporais para lidar com desafio ou ameaça. O eixo HPA liga hipotálamo, hipófise e córtex supra-renal, regulando hormônios como cortisol. A resposta é adaptativa no curto prazo, mas pode trazer prejuízos quando se torna crônica.",
+      keyIdeas: [
+        "Stress envolve cérebro, sistema endócrino, sistema imune e comportamento.",
+        "Cortisol pode ajudar na adaptação, mas excesso crônico prejudica o organismo.",
+        "Citocinas e inflamação mostram a conversa entre imunidade e cérebro.",
+        "Autorregulação inclui reconhecer sinais corporais e ajustar rotina, sono e carga emocional."
+      ],
+      questions: [
+        "Quando o stress deixa de ser adaptativo?",
+        "Como sono, respiração e rotina podem modular a resposta ao stress?"
+      ]
+    },
+    {
+      title: "Sono e restauração cerebral",
+      tag: "sono",
+      source: "Ciência do Cérebro - Parte 2",
+      lesson: "O sono é apresentado como um estado essencial para descanso, organização cognitiva e funcionamento cerebral. Privação de sono afeta fala, concentração, pensamento, humor e desempenho. Estudar sono é estudar autorregulação, memória e saúde mental.",
+      keyIdeas: [
+        "Sono não é desligamento: é um estado ativo e regulado.",
+        "Privação de sono compromete atenção e desempenho cognitivo.",
+        "Sono participa de restauração e organização da experiência.",
+        "Higiene do sono é intervenção básica para aprendizagem e saúde emocional."
+      ],
+      questions: [
+        "Por que dormir mal afeta aprendizagem e autocontrole?",
+        "Que sinais indicam que a rotina de sono está prejudicando desempenho?"
+      ]
+    },
+    {
+      title: "Imagiologia cerebral e investigação",
+      tag: "métodos",
+      source: "Ciência do Cérebro - Parte 2",
+      lesson: "A imagiologia cerebral permite estudar estrutura e atividade do cérebro em pessoas vivas. Técnicas como ressonância magnética ajudam a investigar percepção, memória, planejamento e diferenças entre tarefas, mas precisam ser interpretadas com cuidado.",
+      keyIdeas: [
+        "Imagens cerebrais não explicam tudo sozinhas.",
+        "Comparar tarefas ajuda a inferir quais redes estão mais envolvidas.",
+        "Métodos de imagem aproximam ciência básica, clínica e educação.",
+        "É preciso evitar leituras simplistas de 'áreas acesas' do cérebro."
+      ],
+      questions: [
+        "Por que uma imagem cerebral não é uma prova completa de comportamento?",
+        "Como métodos de imagem podem dialogar com psicologia e educação?"
+      ]
+    },
+    {
+      title: "Doenças, neuroética e futuro da neurociência",
+      tag: "aplicações",
+      source: "Ciência do Cérebro - Parte 2",
+      lesson: "A parte final aproxima neurociência de temas aplicados: dificuldades de aprendizagem, esquizofrenia, esclerose múltipla, doenças neurodegenerativas, indústria farmacêutica, cérebro artificial e neuroética. O ponto central é que entender o cérebro traz possibilidades, mas também responsabilidades.",
+      keyIdeas: [
+        "Aplicações clínicas dependem de pesquisa cuidadosa e validação.",
+        "Neuroética pergunta como usar conhecimentos sobre cérebro de forma justa.",
+        "Fármacos podem ajudar, mas também exigem avaliação de risco e benefício.",
+        "Tecnologia cerebral deve respeitar autonomia, privacidade e dignidade."
+      ],
+      questions: [
+        "Que cuidados éticos aparecem quando conseguimos medir ou modificar o cérebro?",
+        "Como transformar conhecimento neurocientífico em intervenção responsável?"
+      ]
+    }
+  ]
+};
+
+</script>
+    <script>
+/* app.js */
+const data = window.NEURO_MATERIALS;
+const materialInsights = window.NEURO_MATERIAL_INSIGHTS || {};
+const visualLessons = window.NEURO_VISUAL_LESSONS || [];
+const learningPaths = window.NEURO_LEARNING_PATHS || {};
+const state = {
+  query: "",
+  module: "all",
+  quick: "all",
+  done: new Set(JSON.parse(localStorage.getItem("neuro.done") || "[]")),
+  fav: new Set(JSON.parse(localStorage.getItem("neuro.fav") || "[]")),
+  reviewed: new Set(JSON.parse(localStorage.getItem("neuro.reviewed") || "[]"))
+};
+
+const $ = (selector) => document.querySelector(selector);
+const grid = $("#materialsGrid");
+const template = $("#materialTemplate");
+const moduleFilter = $("#moduleFilter");
+
+function saveProgress() {
+  localStorage.setItem("neuro.done", JSON.stringify([...state.done]));
+  localStorage.setItem("neuro.fav", JSON.stringify([...state.fav]));
+  localStorage.setItem("neuro.reviewed", JSON.stringify([...state.reviewed]));
+}
+
+function formatSize(bytes) {
+  const mb = bytes / 1024 / 1024;
+  return `${mb.toFixed(mb >= 10 ? 0 : 1)} MB`;
+}
+
+function escapeHTML(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function defaultModuleName() {
+  return data.modules.find((module) => module.name.toLowerCase().includes("fundamentos"))?.name || data.modules[0]?.name;
+}
+
+function currentModuleName() {
+  return state.module === "all" ? defaultModuleName() : state.module;
+}
+
+function moduleItems(moduleName) {
+  return data.items.filter((item) => item.module === moduleName);
+}
+
+function matches(item) {
+  const haystack = `${item.title} ${item.module} ${item.kind}`.toLowerCase();
+  const queryMatch = haystack.includes(state.query.toLowerCase());
+  const moduleMatch = state.module === "all" || item.module === state.module;
+  const quickMatch =
+    state.quick === "all" ||
+    (state.quick === "todo" && !state.done.has(item.id)) ||
+    (state.quick === "done" && state.done.has(item.id)) ||
+    (state.quick === "fav" && state.fav.has(item.id));
+  return queryMatch && moduleMatch && quickMatch;
+}
+
+function updateStats() {
+  const total = data.items.length;
+  const done = state.done.size;
+  const fav = state.fav.size;
+  const visual = Object.values(materialInsights).filter((item) => item.density === "visual").length;
+  const percent = total ? Math.round((done / total) * 100) : 0;
+  $("#totalMaterials").textContent = total;
+  $("#completedMaterials").textContent = done;
+  $("#favoriteMaterials").textContent = fav;
+  $("#visualMaterials").textContent = visual;
+  $("#progressPercent").textContent = `${percent}%`;
+  $("#progressBar").style.width = `${percent}%`;
+}
+
+function updateFocus() {
+  const next = data.items.find((item) => !state.done.has(item.id)) || data.items[0];
+  if (!next) return;
+  $("#focusTitle").textContent = next.title;
+  $("#focusText").textContent = `${next.module} - ${next.kind} - ${formatSize(next.size)}`;
+  $("#focusLink").href = next.path;
+}
+
+function renderGuide() {
+  const panel = $("#guidePanel");
+  const enriched = window.NEURO_ENRICHED;
+  if (!panel || !enriched) return;
+
+  const moduleName = currentModuleName();
+  const guide = enriched.modules[moduleName] || enriched.modules["Material Geral"];
+  const items = moduleItems(moduleName);
+  const completed = items.filter((item) => state.done.has(item.id)).length;
+  const total = items.length || 1;
+  const percent = Math.round((completed / total) * 100);
+  const reviewed = state.reviewed.has(moduleName);
+  const pathLessons = learningPaths[moduleName] || [];
+  const learningPathHTML = pathLessons.length ? `
+    <section class="learning-path" aria-label="Aulas da disciplina">
+      <div class="learning-title">
+        <p class="eyebrow">Aulas da disciplina</p>
+        <h3>${pathLessons.length} tópicos transformados em estudo guiado</h3>
+      </div>
+      <div class="lesson-list">
+        ${pathLessons.map((lesson, index) => `
+          <details class="lesson-card" ${index === 0 ? "open" : ""}>
+            <summary>
+              <span>${String(index + 1).padStart(2, "0")}</span>
+              <strong>${escapeHTML(lesson.title)}</strong>
+              <em>${escapeHTML(lesson.tag)}</em>
+            </summary>
+            <div class="lesson-body">
+              <p>${escapeHTML(lesson.lesson)}</p>
+              <div class="lesson-columns">
+                <div>
+                  <h4>Ideias-chave</h4>
+                  <ul>${lesson.keyIdeas.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+                </div>
+                <div>
+                  <h4>Perguntas para recuperar</h4>
+                  <ol>${lesson.questions.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ol>
+                </div>
+              </div>
+              <small>Base: ${escapeHTML(lesson.source)}</small>
+            </div>
+          </details>
+        `).join("")}
+      </div>
+    </section>
+  ` : "";
+  const decodedLessons = visualLessons.filter((lesson) => lesson.module === moduleName);
+  const visualLessonHTML = decodedLessons.length ? `
+    <div class="visual-lessons">
+      <p class="eyebrow">PDF visual decodificado</p>
+      ${decodedLessons.map((lesson) => `
+        <article>
+          <div>
+            <strong>${escapeHTML(lesson.theme)}</strong>
+            <span>${escapeHTML(lesson.material)} - ${escapeHTML(lesson.status)}</span>
+          </div>
+          <p>${escapeHTML(lesson.summary)}</p>
+          <div class="visual-columns">
+            <div>
+              <h4>Pontos-chave</h4>
+              <ul>${lesson.keyPoints.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+            </div>
+            <div>
+              <h4>Como estudar</h4>
+              <ol>${lesson.studyActions.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ol>
+            </div>
+          </div>
+          ${lesson.flashcards?.length ? `
+            <div class="visual-flashcards">
+              <h4>Flashcards específicos</h4>
+              <div class="flashcard-grid">
+                ${lesson.flashcards.map((card) => `
+                  <details class="flashcard">
+                    <summary>${escapeHTML(card.front)}</summary>
+                    <p>${escapeHTML(card.back)}</p>
+                  </details>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+        </article>
+      `).join("")}
+    </div>
+  ` : "";
+  const flashcards = guide.concepts.map((concept, index) => {
+    const prompts = [
+      "Qual é a ideia central?",
+      "Como explicar em voz alta?",
+      "Qual exemplo prático mostra isso?",
+      "Que erro comum este ponto evita?"
+    ];
+    return `
+      <details class="flashcard">
+        <summary>${prompts[index % prompts.length]}</summary>
+        <p>${escapeHTML(concept)}</p>
+      </details>
+    `;
+  }).join("");
+  const sourceLinks = guide.sources
+    .map((index) => enriched.sources[index])
+    .filter(Boolean)
+    .map((source) => `<a href="${source.url}" target="_blank" rel="noreferrer">${escapeHTML(source.label)}</a>`)
+    .join("");
+
+  panel.innerHTML = `
+    <div class="guide-header">
+      <div>
+        <p class="eyebrow">Guia enriquecido</p>
+        <h2>${escapeHTML(moduleName)}</h2>
+        <p>${escapeHTML(guide.focus)}</p>
+      </div>
+      <button class="review-button ${reviewed ? "active" : ""}" type="button" id="reviewModuleButton">
+        ${reviewed ? "Revisado" : "Marcar revisão"}
+      </button>
+    </div>
+
+    <div class="module-progress">
+      <span>${completed} de ${items.length} materiais estudados nesta disciplina</span>
+      <strong>${percent}%</strong>
+      <div><i style="width: ${percent}%"></i></div>
+    </div>
+
+    <div class="lesson-box">
+      <p class="eyebrow">Mini-aula</p>
+      <p>Comece por este foco: ${escapeHTML(guide.focus)} Em seguida, leia os conceitos como uma narrativa: primeiro identifique o mecanismo, depois conecte com comportamento humano e termine aplicando a uma situação real. Quando o PDF for mais visual do que textual, use esta mini-aula como mapa de leitura e abra o arquivo original para comparar exemplos, figuras e estudos de caso.</p>
+    </div>
+
+    <div class="study-steps" aria-label="Roteiro de estudo">
+      <div><strong>5 min</strong><span>Ative o tema lendo o foco e os conceitos.</span></div>
+      <div><strong>10 min</strong><span>Abra um material da disciplina e procure exemplos.</span></div>
+      <div><strong>7 min</strong><span>Responda as perguntas sem consultar.</span></div>
+      <div><strong>3 min</strong><span>Marque o que revisou e escolha o proximo ponto.</span></div>
+    </div>
+
+    ${learningPathHTML}
+
+    ${visualLessonHTML}
+
+    <div class="guide-columns">
+      <div>
+        <h3>Conceitos para revisar</h3>
+        <ul>${guide.concepts.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+      </div>
+      <div>
+        <h3>Estudo ativo</h3>
+        <ol>${guide.practice.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ol>
+      </div>
+    </div>
+
+    <div class="active-study">
+      <div>
+        <h3>Flashcards</h3>
+        <div class="flashcard-grid">${flashcards}</div>
+      </div>
+      <div class="exam-box">
+        <h3>Questao integradora</h3>
+        <p>Explique esta disciplina em 90 segundos, usando pelo menos um conceito biológico, um exemplo de comportamento e uma aplicação prática.</p>
+      </div>
+    </div>
+
+    <div class="source-row">
+      <strong>Fontes de apoio</strong>
+      <div>${sourceLinks}</div>
+    </div>
+  `;
+
+  $("#reviewModuleButton").addEventListener("click", () => {
+    state.reviewed.has(moduleName) ? state.reviewed.delete(moduleName) : state.reviewed.add(moduleName);
+    saveProgress();
+    render();
+  });
+}
+
+function renderModules() {
+  const strip = $("#moduleStrip");
+  strip.innerHTML = "";
+  data.modules.forEach((module) => {
+    const button = document.createElement("button");
+    button.className = "module-pill";
+    button.classList.toggle("active", state.module === module.name);
+    button.type = "button";
+    button.innerHTML = `<strong>${module.name}</strong><span>${module.count} materiais</span>`;
+    button.addEventListener("click", () => {
+      state.module = module.name;
+      moduleFilter.value = module.name;
+      render();
+    });
+    strip.appendChild(button);
+  });
+}
+
+function renderFilters() {
+  data.modules.forEach((module) => {
+    const option = document.createElement("option");
+    option.value = module.name;
+    option.textContent = module.name;
+    moduleFilter.appendChild(option);
+  });
+}
+
+function renderCards() {
+  grid.innerHTML = "";
+  const visible = data.items.filter(matches);
+
+  if (!visible.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "Nada encontrado com esses filtros.";
+    grid.appendChild(empty);
+    return;
+  }
+
+  visible.forEach((item) => {
+    const card = template.content.firstElementChild.cloneNode(true);
+    const insight = materialInsights[item.path];
+    const densityLabel = insight?.density === "visual" ? " - PDF visual" : insight?.density === "médio" ? " - texto médio" : "";
+    card.classList.toggle("done", state.done.has(item.id));
+    card.classList.toggle("visual-pdf", insight?.density === "visual");
+    card.querySelector(".kind").textContent = `${item.kind} - ${formatSize(item.size)}${densityLabel}`;
+    card.querySelector("h3").textContent = item.title;
+    card.querySelector("p").textContent = item.module;
+
+    const favorite = card.querySelector(".favorite");
+    favorite.classList.toggle("active", state.fav.has(item.id));
+    favorite.textContent = state.fav.has(item.id) ? "*" : "+";
+    favorite.addEventListener("click", () => {
+      state.fav.has(item.id) ? state.fav.delete(item.id) : state.fav.add(item.id);
+      saveProgress();
+      render();
+    });
+
+    const open = card.querySelector(".open-link");
+    open.href = item.path;
+    open.addEventListener("click", () => {
+      state.done.add(item.id);
+      saveProgress();
+      render();
+    });
+
+    const checkbox = card.querySelector("input");
+    checkbox.checked = state.done.has(item.id);
+    checkbox.addEventListener("change", () => {
+      checkbox.checked ? state.done.add(item.id) : state.done.delete(item.id);
+      saveProgress();
+      render();
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+function render() {
+  updateStats();
+  updateFocus();
+  renderGuide();
+  renderModules();
+  renderCards();
+}
+
+$("#searchInput").addEventListener("input", (event) => {
+  state.query = event.target.value;
+  render();
+});
+
+moduleFilter.addEventListener("change", (event) => {
+  state.module = event.target.value;
+  render();
+});
+
+document.querySelectorAll(".segmented button").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".segmented button").forEach((item) => item.classList.remove("active"));
+    button.classList.add("active");
+    state.quick = button.dataset.filter;
+    render();
+  });
+});
+
+let deferredPrompt;
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredPrompt = event;
+  $("#installButton").hidden = false;
+});
+
+$("#installButton").addEventListener("click", async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  $("#installButton").hidden = true;
+});
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+
+renderFilters();
+render();
+
+</script>
   </body>
 </html>
