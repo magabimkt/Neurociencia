@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#25636f">
+    <title>Neuro Sem Neura | Pós em Neurociência</title>
+    <link rel="icon" type="image/png" href="assets/icons/icon-64.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Especialização em Neurociência e Comportamento Humano</p>
+        <h1>Neuro Sem Neura</h1>
+        <p class="header-subtitle">Ambiente acadêmico e didático para revisar os materiais da pós-graduação.</p>
+      </div>
+      <button class="install-button" id="installButton" hidden>Instalar</button>
+    </header>
+
+    <main>
+      <section class="study-panel" aria-label="Resumo de estudo">
+        <div class="metric">
+          <span id="totalMaterials">0</span>
+          <small>materiais</small>
+        </div>
+        <div class="metric">
+          <span id="completedMaterials">0</span>
+          <small>concluídos</small>
+        </div>
+        <div class="metric">
+          <span id="favoriteMaterials">0</span>
+          <small>favoritos</small>
+        </div>
+        <div class="metric">
+          <span id="visualMaterials">0</span>
+          <small>PDFs visuais</small>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Progresso geral</span>
+            <strong id="progressPercent">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div id="progressBar"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Controles de estudo">
+        <label class="search-box">
+          <span>Buscar</span>
+          <input id="searchInput" type="search" placeholder="Tema, disciplina ou arquivo">
+        </label>
+        <label class="select-box">
+          <span>Disciplina</span>
+          <select id="moduleFilter">
+            <option value="all">Todas</option>
+          </select>
+        </label>
+        <div class="segmented" aria-label="Filtro rapido">
+          <button class="active" data-filter="all">Todos</button>
+          <button data-filter="todo">Pendentes</button>
+          <button data-filter="done">Concluidos</button>
+          <button data-filter="fav">Favoritos</button>
+        </div>
+      </section>
+
+      <section class="focus-row" aria-label="Sugestão de revisão">
+        <div>
+          <p class="eyebrow">Revisão guiada</p>
+          <h2 id="focusTitle">Comece por uma disciplina</h2>
+          <p id="focusText">Escolha um modulo, marque o que ja estudou e mantenha seus favoritos por perto.</p>
+        </div>
+        <a id="focusLink" class="primary-link" href="#" target="_blank" rel="noreferrer">Abrir material</a>
+      </section>
+
+      <section class="project-note" aria-label="Sobre este ambiente">
+        <strong>Esta versão organiza o conteúdo da pós.</strong>
+        <span>Os PDFs e o DOCX continuam preservados, e cada disciplina recebe uma camada didática com mini-aula, revisão ativa, flashcards, fontes de apoio e indicação de materiais visuais.</span>
+      </section>
+
+      <section class="module-strip" id="moduleStrip" aria-label="Disciplinas"></section>
+
+      <section class="guide-panel" id="guidePanel" aria-label="Guia didatico enriquecido"></section>
+
+      <section class="materials-grid" id="materialsGrid" aria-label="Materiais da especializacao"></section>
+    </main>
+
+    <template id="materialTemplate">
+      <article class="material-card">
+        <div class="card-top">
+          <span class="kind"></span>
+          <button class="icon-button favorite" type="button" aria-label="Favoritar">+</button>
+        </div>
+        <h3></h3>
+        <p></p>
+        <div class="card-actions">
+          <a class="open-link" target="_blank" rel="noreferrer">Abrir</a>
+          <label class="done-toggle">
+            <input type="checkbox">
+            <span>Estudei</span>
+          </label>
+        </div>
+      </article>
+    </template>
+
+    <script src="materials.js"></script>
+    <script src="enriched-content.js"></script>
+    <script src="material-insights.js"></script>
+    <script src="visual-lessons.js"></script>
+    <script src="learning-paths.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
